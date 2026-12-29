@@ -3,6 +3,8 @@ Simulador del robot CoCube realizando misiones en la superficie Lunar.
 
 Interfaz web del "Centro de Control Lunar", con **IA** que convierte órdenes habladas o escritas en misiones y con control manual.
 
+[ACCESO AL SIMULADOR](https://leobotmanuel.github.io/SimuladorRobotCoCube/)
+
 ## Uso de la interfaz de control
 
 * **Mapa:** selecciona un CoCube y **toca o haz clic** en el mapa para enviarlo a ese punto.
