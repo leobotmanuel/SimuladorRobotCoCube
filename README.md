@@ -70,3 +70,9 @@ Interfaz web del "Centro de Control Lunar", con **IA** que convierte órdenes ha
     Antes de aprobarlo, el plan se **dibuja en el mapa** (línea discontinua del color de cada robot, ✋ abrir,
     ✊ cerrar, 🔬 analizar). Los planes que llegan de la IA en la nube pasan por la misma revisión: se quitan los
     robots desconectados, se meten los puntos dentro del tapete y se añaden los desvíos que falten.
+
+  ## Desarrollo del proyecto
+  El simulador web de la **Interfaz de Control** da una idea del control remoto al robot CoCube a través de un punto de acceso WIFI de la placa ESP32 STEAMakers S3.
+
+  La siguiente animación muestra el control remoto, [pulsa el link de la animación](https://github.com/leobotmanuel/SimuladorRobotCoCube/blob/main/img/controlRemotoESP32Cocube.gif)
+  
