@@ -1,0 +1,48 @@
+{
+  "mapa": {
+    "nombre": "Polo Sur Lunar",
+    "xmin": 0,
+    "xmax": 300,
+    "ymin": 0,
+    "ymax": 200,
+    "nota": "Tapete CoMap 300 x 200: mismas posiciones que el mapa impreso"
+  },
+  "puntos": [
+    {
+      "id": "base",
+      "nombre": "Base Artemis",
+      "x": 50,
+      "y": 153,
+      "tipo": "base"
+    },
+    {
+      "id": "crater",
+      "nombre": "Cráter Shackleton",
+      "x": 225,
+      "y": 150,
+      "tipo": "crater"
+    },
+    {
+      "id": "hielo",
+      "nombre": "Depósito de hielo",
+      "x": 237,
+      "y": 74,
+      "tipo": "muestra"
+    },
+    {
+      "id": "antena",
+      "nombre": "Antena de comunicaciones",
+      "x": 81,
+      "y": 72,
+      "tipo": "antena"
+    },
+    {
+      "id": "rocas",
+      "nombre": "Campo de rocas",
+      "x": 150,
+      "y": 104,
+      "tipo": "peligro",
+      "radio": 30
+    }
+  ]
+}
