@@ -60,7 +60,9 @@ const examples = () => (state.pois.puntos.some((p) => p.id === "reciclaje") ? EX
 
 const state = {
   robots: [], selected: null, pois: DEFAULT_POIS, link: false, ai: false,
-  demo: /[?&]demo/.test(location.search) || location.protocol === "file:",
+  // DEMO: con ?demo, abierto como archivo, o servido por HTTPS (GitHub Pages…): la placa solo sirve HTTP,
+  // así que una página HTTPS nunca tiene estación base detrás
+  demo: /[?&]demo/.test(location.search) || location.protocol === "file:" || location.protocol === "https:",
   pendingPlan: null, trails: {}, t0: Date.now(),
   showTrails: true,   // casilla «Marcar trayectoria»
 };
@@ -105,9 +107,7 @@ function send(obj) {
 
 function connect() {
   if (state.demo) { startDemo(); return; }
-  ws = new WebSocket(`ws://${location.host}/ws`);
-  ws.onopen = () => { wsFails = 0; setLink(true); log("🔗 Enlace con la estación base establecido"); };
-  ws.onclose = () => {
+  const fail = () => {
     setLink(false);
     if (++wsFails >= 3 && !state.robots.length) {
       log("No hay estación base: activando MODO DEMO");
@@ -115,6 +115,16 @@ function connect() {
     }
     setTimeout(connect, 1500);
   };
+  try {
+    ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws`);
+  } catch (err) {               // Chrome lanza un error aquí (contenido mixto, URL no válida…): directo a DEMO
+    log("No se puede abrir el enlace con la estación base: activando MODO DEMO");
+    state.demo = true; startDemo(); return;
+  }
+  // si en 4 s no abre ni falla (red que no contesta), se cuenta como intento fallido
+  const guard = setTimeout(() => { if (ws.readyState !== WebSocket.OPEN) { ws.onclose = null; try { ws.close(); } catch {} fail(); } }, 4000);
+  ws.onopen = () => { clearTimeout(guard); wsFails = 0; setLink(true); log("🔗 Enlace con la estación base establecido"); };
+  ws.onclose = () => { clearTimeout(guard); fail(); };
   ws.onmessage = (e) => { try { onMessage(JSON.parse(e.data)); } catch (err) { console.error(err); } };
 }
 
@@ -123,7 +133,7 @@ function startDemo() {
   $("#st-link").className = "pill demo";
   state.ai = true; setAI(true, "IA LOCAL");
   Sim.start(onMessage);
-  log("🧪 Modo demostración: 3 CoCube simulados");
+  log("🧪 Modo demostración: 2 CoCube simulados");
 }
 
 function setLink(on) {
