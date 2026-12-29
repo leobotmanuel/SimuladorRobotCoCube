@@ -3,7 +3,7 @@ Simulador del robot CoCube realizando misiones en la superficie Lunar.
 
 Interfaz web del "Centro de Control Lunar", con **IA** que convierte órdenes habladas o escritas en misiones y con control manual.
 
-## Uso en la demo
+## Uso de la interfaz de control
 
 * **Mapa:** selecciona un CoCube y **toca o haz clic** en el mapa para enviarlo a ese punto.
 * **Dibujar el trayecto:** con un CoCube seleccionado, **arrastra el dedo** (móvil o tableta) o **el ratón**
@@ -11,7 +11,6 @@ Interfaz web del "Centro de Control Lunar", con **IA** que convierte órdenes ha
   puntos `ir_a`; la línea discontinua se ve hasta que el robot llega al final.
 * **Dibujar pinzas:** debajo del mapa, **«Dibujar pinzas»** tiene una casilla por cada CoCube: se marca solo
   en los que llevan la pinza montada y se ven sus mordazas, abiertas o cerradas según el estado de la pinza.
-  El tamaño del robot no cambia y el navegador recuerda la elección de cada uno.
 * **Objetos para recoger:** la web empieza **sin objetos**. **«🎲 Generar 3 objetos y 3 muestras»** coloca al azar
   3 **objetos cuadrados** y 3 **muestras redondas**, en rojo, magenta y cian, en zonas libres: lejos de los cráteres,
   de los puntos de interés, de los robots y entre sí, y a más de 42 unidades del borde para que la pinza pueda
