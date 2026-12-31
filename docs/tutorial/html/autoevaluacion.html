@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es" id="exe-20261230120000P0000K">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="eXeLearning">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="exe-pass-score" content="5">
+<link rel="license" type="text/html" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<title>Autoevaluación | CoCube en la Luna · Tutorial del simulador</title>
+<link rel="icon" type="image/x-icon" href="../libs/favicon.ico">
+<meta name="description" content="Tutorial con diez actividades y un reto final para manejar el simulador web del robot CoCube en Secundaria y Bachillerato.">
+<script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../search_index.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><link rel="stylesheet" href="../libs/bootstrap/bootstrap.min.css">
+<script src="../idevices/form/form.js"></script><link rel="stylesheet" href="../idevices/form/form.css">
+<script src="../libs/exe_atools/exe_atools.js"> </script><link rel="stylesheet" href="../libs/exe_atools/exe_atools.css">
+<link rel="stylesheet" href="../content/css/base.css"><script src="../theme/style.js"> </script><link rel="stylesheet" href="../theme/style.css">
+<script src="../libs/exe_math/tex-mml-svg.js"> </script>
+<style>
+.cc-lead{font-size:1.15em}
+.cc-btn a{display:inline-block;background:#0b5cad;color:#fff!important;padding:.7em 1.2em;border-radius:8px;text-decoration:none;font-weight:600}
+.cc-btn a:hover,.cc-btn a:focus{background:#083f78}
+.cc-fig{margin:1.2em 0;text-align:center}.cc-fig img{border-radius:8px}.cc-fig figcaption{font-size:.9em;color:#4a5568;margin-top:.4em}
+.cc-tabla,.cc-ficha{width:100%;border-collapse:collapse;margin:1em 0}.cc-tabla th,.cc-tabla td,.cc-ficha th,.cc-ficha td{border:1px solid #cbd5e0;padding:.55em .7em;text-align:left;vertical-align:top}
+.cc-tabla thead th{background:#14213d;color:#fff}.cc-ficha th{background:#e8f1fb;white-space:nowrap}
+.cc-nota{background:#fff7e0;border:1px solid #f0cf7a;border-radius:8px;padding:.8em 1em;margin:1em 0}
+.cc-orden{background:#0e1626;color:#dbe6ff;border-radius:8px;padding:.6em 1em;font-family:Consolas,monospace;margin:.5em 0}
+.cc-reto{border:1px solid #cbd5e0;border-radius:8px;padding:.6em 1em;margin:.8em 0}.cc-b{background:#effaf3}.cc-m{background:#fffbea}.cc-e{background:#fdf1f1}
+.cc-pista{margin:.6em 0;background:#fff;border:1px dashed #94a3b8;border-radius:8px;padding:.5em .9em}.cc-pista summary{cursor:pointer;font-weight:600;color:#0b5cad}
+.cc-pista pre{white-space:pre-wrap;background:#f6f8fb;padding:.8em;border-radius:6px}
+.cc-dl dt{font-weight:700;margin-top:.7em}.cc-dl dd{margin:0 0 0 1em}
+kbd{background:#eef2f7;border:1px solid #b6c2d1;border-radius:4px;padding:.1em .45em;font-family:inherit;color:#111}
+@media(max-width:640px){.cc-tabla{display:block;overflow-x:auto}.cc-ficha,.cc-ficha tbody,.cc-ficha tr,.cc-ficha th,.cc-ficha td{display:block;width:auto}}
+</style>
+<script>
+/* Si el tutorial se abre junto al simulador fuera de GitHub (en el ordenador o en un servidor del centro),
+   los botones abren ese simulador y no el publicado. */
+document.addEventListener("DOMContentLoaded",function(){
+  if(location.host==="leobotmanuel.github.io"||!/\/tutorial\/(html\/)?[^\/]*$/.test(location.pathname))return;
+  var web="https://leobotmanuel.github.io/SimuladorRobotCoCube/",base=/\/html\/[^\/]*$/.test(location.pathname)?"../../":"../";
+  document.querySelectorAll('a[href^="'+web+'"]').forEach(function(a){a.href=base+"index.html"+a.getAttribute("href").slice(web.length);});
+});
+</script>
+</head>
+<body class="exe-export exe-web-site">
+<script>document.body.className+=" js"</script>
+<div class="exe-content exe-export pre-js siteNav-hidden"><a href="#20261230120000P0000K" id="skipNav">Saltar al contenido</a> <nav id="siteNav">
+<ul>
+<li> <a href="../index.html" class="main-node no-ch">Inicio</a>
+</li>
+<li> <a href="../html/conoce-el-simulador.html" class="daddy">Conoce el simulador</a>
+<ul class="other-section">
+<li> <a href="../html/la-pantalla.html" class="no-ch">La pantalla</a>
+</li>
+<li> <a href="../html/el-cocube-y-sus-modulos.html" class="no-ch">El CoCube y sus módulos</a>
+</li>
+</ul>
+</li>
+<li> <a href="../html/moverse-por-la-luna.html" class="daddy">Moverse por la Luna</a>
+<ul class="other-section">
+<li> <a href="../html/1-primer-paseo.html" class="no-ch">1 · Primer paseo</a>
+</li>
+<li> <a href="../html/2-coordenadas.html" class="no-ch">2 · Coordenadas</a>
+</li>
+<li> <a href="../html/3-habla-con-el-robot.html" class="no-ch">3 · Habla con el robot</a>
+</li>
+</ul>
+</li>
+<li> <a href="../html/la-pinza.html" class="daddy">La pinza</a>
+<ul class="other-section">
+<li> <a href="../html/4-recoge-y-entrega.html" class="no-ch">4 · Recoge y entrega</a>
+</li>
+<li> <a href="../html/5-trabajo-en-equipo.html" class="no-ch">5 · Trabajo en equipo</a>
+</li>
+</ul>
+</li>
+<li> <a href="../html/la-camara-que-aprende.html" class="daddy">La cámara que aprende</a>
+<ul class="other-section">
+<li> <a href="../html/6-ensena-a-la-camara.html" class="no-ch">6 · Enseña a la cámara</a>
+</li>
+<li> <a href="../html/7-clasifica-los-residuos.html" class="no-ch">7 · Clasifica los residuos</a>
+</li>
+<li> <a href="../html/8-y-si-cambia-la-luz.html" class="no-ch">8 · ¿Y si cambia la luz?</a>
+</li>
+<li> <a href="../html/9-examina-tu-modelo.html" class="no-ch">9 · Examina tu modelo</a>
+</li>
+<li> <a href="../html/10-de-la-imagen-al-mapa.html" class="no-ch">10 · De la imagen al mapa</a>
+</li>
+<li> <a href="../html/del-simulador-al-robot-real.html" class="no-ch">Del simulador al robot real</a>
+</li>
+</ul>
+</li>
+<li> <a href="../html/reto-final-artemis-limpia.html" class="no-ch">Reto final: Artemis limpia</a>
+</li>
+<li class="active"> <a href="../html/autoevaluacion.html" class="active no-ch">Autoevaluación</a>
+</li>
+<li> <a href="../html/para-el-profesorado.html" class="no-ch">Para el profesorado</a>
+</li>
+<li> <a href="../html/para-saber-mas.html" class="no-ch">Para saber más</a>
+</li>
+</ul>
+</nav><main id="20261230120000P0000K" class="page"> <div id="exe-client-search" data-block-order-string="Caja %e" data-no-results-string="Sin resultados.">
+</div>
+<header class="main-header">
+<div class="package-header"><p class="package-title">CoCube en la Luna · Tutorial del simulador</p>
+<p class="package-subtitle">Misiones, pinza y una cámara que aprende</p></div>
+<div class="page-header"><h1 class="page-title">Autoevaluación</h1></div>
+</header><div id="page-content-20261230120000P0000K" class="page-content">
+<article id="20261230120000B0004N" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/ask.svg" alt="" style="display:block;object-fit:contain;">
+</div>
+<h1 class="box-title">¿Cuánto has aprendido?</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20261230120000I0004O" class="idevice_node form" data-idevice-path="../idevices/form/" data-idevice-type="form" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20261230120000I0004O&quot;,&quot;evaluation&quot;:false,&quot;evaluationID&quot;:&quot;&quot;,&quot;repeatActivity&quot;:true,&quot;isScorm&quot;:0,&quot;textButtonScorm&quot;:&quot;Guardar puntuación&quot;,&quot;weighted&quot;:100,&quot;msgs&quot;:{&quot;msgScoreScorm&quot;:&quot;La puntuación no se puede guardar porque esta página no es parte de un paquete SCORM.&quot;,&quot;msgYouScore&quot;:&quot;Tu puntuación&quot;,&quot;msgScore&quot;:&quot;Puntuación&quot;,&quot;msgWeight&quot;:&quot;Peso&quot;,&quot;msgYouLastScore&quot;:&quot;La última puntuación guardada es&quot;,&quot;msgOnlySaveScore&quot;:&quot;Solo puedes guardar la puntuación una vez!&quot;,&quot;msgOnlySave&quot;:&quot;Solo puedes guardar una vez&quot;,&quot;msgOnlySaveAuto&quot;:&quot;Tu puntuación será guardada después de cada pregunta. Solo puedes jugar una vez.&quot;,&quot;msgSaveAuto&quot;:&quot;Tu puntuación será guardada automáticamente después de cada pregunta.&quot;,&quot;msgSeveralScore&quot;:&quot;Puedes guardar tu puntuación las veces que quieras&quot;,&quot;msgPlaySeveralTimes&quot;:&quot;Puedes hacer esta actividad las veces que quieras. &quot;,&quot;msgActityComply&quot;:&quot;Ya has hecho esta actividad.&quot;,&quot;msgUncompletedActivity&quot;:&quot;Actividad incompleta&quot;,&quot;msgSuccessfulActivity&quot;:&quot;Actividad: Aprobada. Puntuación: %s&quot;,&quot;msgUnsuccessfulActivity&quot;:&quot;Actividad: No aprobada. Puntuación: %s&quot;,&quot;msgTypeGame&quot;:&quot;Formulario&quot;,&quot;msgStartGame&quot;:&quot;Haz clic aquí para empezar&quot;,&quot;msgTime&quot;:&quot;Tiempo por pregunta&quot;,&quot;msgSaveScore&quot;:&quot;Guardar puntuación&quot;,&quot;msgResult&quot;:&quot;Resultado&quot;,&quot;msgCheck&quot;:&quot;Comprobar&quot;,&quot;msgReset&quot;:&quot;Reiniciar&quot;,&quot;msgShowAnswers&quot;:&quot;Mostrar respuestas&quot;,&quot;msgTestResultPass&quot;:&quot;¡Felicidades! Has pasado la prueba&quot;,&quot;msgTestResultNotPass&quot;:&quot;Lo siento. Has fallado la prueba&quot;,&quot;msgTrueFalseHelp&quot;:&quot;Seleccione si la afirmación es verdadera o falsa&quot;,&quot;msgDropdownHelp&quot;:&quot;Elige la respuesta correcta entre las opciones propuestas&quot;,&quot;msgFillHelp&quot;:&quot;Completa los espacios en blanco con la palabra adecuada&quot;,&quot;msgSingleSelectionHelp&quot;:&quot;Opción múltiple con una sola respuesta correcta&quot;,&quot;msgMultipleSelectionHelp&quot;:&quot;Opción múltiple con múltiples respuestas correctas&quot;,&quot;msgPlayStart&quot;:&quot;Haz clic aquí para empezar&quot;,&quot;msgTrue&quot;:&quot;Verdadero&quot;,&quot;msgFalse&quot;:&quot;Falso&quot;},&quot;id&quot;:&quot;20261230120000I0004O&quot;,&quot;questionsRandom&quot;:false,&quot;percentageQuestions&quot;:&quot;100&quot;,&quot;time&quot;:&quot;0&quot;,&quot;eXeFormInstructions&quot;:&quot;&lt;p&gt;Diez preguntas sobre todo el tutorial. Puedes repetirlo.&lt;/p&gt;&quot;,&quot;passRate&quot;:5,&quot;addBtnAnswers&quot;:true,&quot;eXeIdeviceTextAfter&quot;:&quot;&quot;,&quot;questionsData&quot;:[{&quot;activityType&quot;:&quot;selection&quot;,&quot;selectionType&quot;:&quot;single&quot;,&quot;baseText&quot;:&quot;&lt;p&gt;¿Dónde está el punto (0, 0) del tapete?&lt;/p&gt;&quot;,&quot;answers&quot;:[{&quot;0&quot;:true,&quot;1&quot;:&quot;Arriba a la izquierda&quot;},{&quot;0&quot;:false,&quot;1&quot;:&quot;Abajo a la izquierda&quot;},{&quot;0&quot;:false,&quot;1&quot;:&quot;En el centro&quot;}]},{&quot;activityType&quot;:&quot;selection&quot;,&quot;selectionType&quot;:&quot;single&quot;,&quot;baseText&quot;:&quot;&lt;p&gt;Una persona revisa el plan antes de ejecutarlo. ¿Para qué sirve ese paso?&lt;/p&gt;&quot;,&quot;answers&quot;:[{&quot;0&quot;:false,&quot;1&quot;:&quot;Para que el robot vaya más rápido&quot;},{&quot;0&quot;:true,&quot;1&quot;:&quot;Para detectar errores antes de que ocurran&quot;},{&quot;0&quot;:false,&quot;1&quot;:&quot;Para ahorrar batería&quot;}]},{&quot;activityType&quot;:&quot;selection&quot;,&quot;selectionType&quot;:&quot;single&quot;,&quot;baseText&quot;:&quot;&lt;p&gt;La pinza se cierra y no hay nada delante. ¿Qué hace el robot real?&lt;/p&gt;&quot;,&quot;answers&quot;:[{&quot;0&quot;:false,&quot;1&quot;:&quot;Avisa con un sensor&quot;},{&quot;0&quot;:true,&quot;1&quot;:&quot;No se da cuenta&quot;},{&quot;0&quot;:false,&quot;1&quot;:&quot;Se detiene&quot;}]},{&quot;activityType&quot;:&quot;selection&quot;,&quot;selectionType&quot;:&quot;single&quot;,&quot;baseText&quot;:&quot;&lt;p&gt;¿Qué recibe la cámara cuando la enseñas?&lt;/p&gt;&quot;,&quot;answers&quot;:[{&quot;0&quot;:false,&quot;1&quot;:&quot;Una definición del objeto&quot;},{&quot;0&quot;:true,&quot;1&quot;:&quot;Ejemplos con su etiqueta&quot;},{&quot;0&quot;:false,&quot;1&quot;:&quot;Un programa nuevo&quot;}]},{&quot;activityType&quot;:&quot;selection&quot;,&quot;selectionType&quot;:&quot;single&quot;,&quot;baseText&quot;:&quot;&lt;p&gt;La cámara responde «desconocido». ¿Qué significa?&lt;/p&gt;&quot;,&quot;answers&quot;:[{&quot;0&quot;:false,&quot;1&quot;:&quot;Que está rota&quot;},{&quot;0&quot;:false,&quot;1&quot;:&quot;Que no hay ningún objeto&quot;},{&quot;0&quot;:true,&quot;1&quot;:&quot;Que nada de lo aprendido se parece lo suficiente&quot;}]},{&quot;activityType&quot;:&quot;selection&quot;,&quot;selectionType&quot;:&quot;single&quot;,&quot;baseText&quot;:&quot;&lt;p&gt;Un modelo acierta al sol y falla en la sombra. ¿Cuál es la mejor solución?&lt;/p&gt;&quot;,&quot;answers&quot;:[{&quot;0&quot;:true,&quot;1&quot;:&quot;Añadir ejemplos en sombra&quot;},{&quot;0&quot;:false,&quot;1&quot;:&quot;Añadir más ejemplos al sol&quot;},{&quot;0&quot;:false,&quot;1&quot;:&quot;Bajar mucho el umbral&quot;}]},{&quot;activityType&quot;:&quot;selection&quot;,&quot;selectionType&quot;:&quot;single&quot;,&quot;baseText&quot;:&quot;&lt;p&gt;El objeto aparece en x = 20. ¿Hacia dónde gira el robot para centrarlo?&lt;/p&gt;&quot;,&quot;answers&quot;:[{&quot;0&quot;:true,&quot;1&quot;:&quot;A la izquierda&quot;},{&quot;0&quot;:false,&quot;1&quot;:&quot;A la derecha&quot;},{&quot;0&quot;:false,&quot;1&quot;:&quot;No gira&quot;}]},{&quot;activityType&quot;:&quot;selection&quot;,&quot;selectionType&quot;:&quot;single&quot;,&quot;baseText&quot;:&quot;&lt;p&gt;En una matriz de confusión, ¿dónde están los aciertos?&lt;/p&gt;&quot;,&quot;answers&quot;:[{&quot;0&quot;:false,&quot;1&quot;:&quot;En la última columna&quot;},{&quot;0&quot;:true,&quot;1&quot;:&quot;En la diagonal&quot;},{&quot;0&quot;:false,&quot;1&quot;:&quot;En la primera fila&quot;}]},{&quot;activityType&quot;:&quot;selection&quot;,&quot;selectionType&quot;:&quot;single&quot;,&quot;baseText&quot;:&quot;&lt;p&gt;Un examen da 90 aciertos de 120. ¿Cuál es la exactitud?&lt;/p&gt;&quot;,&quot;answers&quot;:[{&quot;0&quot;:false,&quot;1&quot;:&quot;90 %&quot;},{&quot;0&quot;:true,&quot;1&quot;:&quot;75 %&quot;},{&quot;0&quot;:false,&quot;1&quot;:&quot;30 %&quot;}]},{&quot;activityType&quot;:&quot;selection&quot;,&quot;selectionType&quot;:&quot;single&quot;,&quot;baseText&quot;:&quot;&lt;p&gt;¿Quién es responsable de las etiquetas con las que aprende un modelo?&lt;/p&gt;&quot;,&quot;answers&quot;:[{&quot;0&quot;:false,&quot;1&quot;:&quot;El propio modelo&quot;},{&quot;0&quot;:true,&quot;1&quot;:&quot;Las personas que preparan los datos&quot;},{&quot;0&quot;:false,&quot;1&quot;:&quot;Nadie&quot;}]}]}" data-idevice-template="form.html">
+<div class="exe-form-container"><div class="game-evaluation-ids js-hidden" data-id="20261230120000I0004O" data-evaluationid=""></div>
+
+            <div id="frmMainContainer-20261230120000I0004O" class="form-IDevice" data-id="20261230120000I0004O">
+                <div class="form-Data js-hidden">{}</div>
+                <div class="form-instructions"><p>Diez preguntas sobre todo el tutorial. Puedes repetirlo.</p></div>
+                <div class="FRMP-GameScoreBoard" style="display:none;">
+                    <div>
+                        <strong><span class="sr-av">Tiempo por pregunta:</span></strong>
+                        <span id="frmPTime-20261230120000I0004O">00:00</span>
+                    </div>
+                </div>
+                <div class="FRMP-StartGame" id="frmStartGameDiv-20261230120000I0004O" style="display:none;">
+                      <button  id="frmStartGame-20261230120000I0004O" type="button" class="btn btn-primary">Haz clic aquí para empezar</button>
+                </div>
+                <div class="form-body" id="frmBody-20261230120000I0004O" style="display:hide;">
+                    <div class="FRMP-Questions">
+                        <div id="form-questions-20261230120000I0004O" > </div>
+                        <div id="frmCover-20261230120000I0004O" class="FRMP-Cover"> </div>
+                    </div>
+                    
+                    <div id="resultsContainer-20261230120000I0004O" class="form-results-container inline">
+                        <div id="form-score-20261230120000I0004O" class="score-text">Puntuación.</div>
+                        <div id="form-result-test-20261230120000I0004O" class="score-text phrase-score"></div>
+                    </div>
+                    <div class="form-buttons-container inline">
+                        <input id="form-button-check-20261230120000I0004O" class="btn btn-primary" type="button" value="Comprobar"
+                            data-id="20261230120000I0004O" pass-rate="" />
+                        <input id="form-button-reset-20261230120000I0004O" type="button" value="Reiniciar"
+                            data-id="20261230120000I0004O" class="btn btn-primary"  style="display:none" />
+                        <input id="form-button-show-answers-20261230120000I0004O" class="btn btn-primary" type="button" value="Mostrar respuestas"
+                            data-id="20261230120000I0004O" style="display: " />
+                    </div>
+                </div>
+                <div class="Games-BottonContainer">
+                    <div class="Games-GetScore">
+                        <input id="frmPSendScore-20261230120000I0004O" type="button" value="Guardar puntuación" class="feedbackbutton Games-SendScore" style="display:none"/> <span class="Games-RepeatActivity"></span>
+                    </div>
+                </div>
+                <div class="form-instructions"></div>
+            </div></div>
+</div>
+</div>
+</article>
+</div></main><div class="nav-buttons">
+<a href="../html/reto-final-artemis-limpia.html" title="Anterior" class="nav-button nav-button-left"><span>Anterior</span></a>
+<a href="../html/para-el-profesorado.html" title="Siguiente" class="nav-button nav-button-right"><span>Siguiente</span></a>
+</div>
+<footer id="siteFooter"><div id="siteFooterContent"> <div id="packageLicense" class="cc cc-by-nc-nd"> <p> <span class="license-label">Licencia: </span><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" class="license">Creative Commons: Reconocimiento - sin obra derivada - no comercial 4.0</a></p>
+</div>
+</div></footer>
+</div>
+<p id="made-with-eXe"> <a href="https://exelearning.net/" target="_blank" rel="noopener"> <span>Creado con eXeLearning <span>(Ventana nueva)</span></span></a></p>
+</body>
+</html>

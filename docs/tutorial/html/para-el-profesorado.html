@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es" id="exe-20261230120000P0000L">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="eXeLearning">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="exe-pass-score" content="5">
+<link rel="license" type="text/html" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<title>Para el profesorado | CoCube en la Luna · Tutorial del simulador</title>
+<link rel="icon" type="image/x-icon" href="../libs/favicon.ico">
+<meta name="description" content="Tutorial con diez actividades y un reto final para manejar el simulador web del robot CoCube en Secundaria y Bachillerato.">
+<script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../search_index.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><link rel="stylesheet" href="../libs/bootstrap/bootstrap.min.css">
+<script src="../idevices/text/text.js"></script><link rel="stylesheet" href="../idevices/text/text.css">
+<script src="../libs/exe_atools/exe_atools.js"> </script><link rel="stylesheet" href="../libs/exe_atools/exe_atools.css">
+<link rel="stylesheet" href="../content/css/base.css"><script src="../theme/style.js"> </script><link rel="stylesheet" href="../theme/style.css">
+<script src="../libs/exe_math/tex-mml-svg.js"> </script>
+<style>
+.cc-lead{font-size:1.15em}
+.cc-btn a{display:inline-block;background:#0b5cad;color:#fff!important;padding:.7em 1.2em;border-radius:8px;text-decoration:none;font-weight:600}
+.cc-btn a:hover,.cc-btn a:focus{background:#083f78}
+.cc-fig{margin:1.2em 0;text-align:center}.cc-fig img{border-radius:8px}.cc-fig figcaption{font-size:.9em;color:#4a5568;margin-top:.4em}
+.cc-tabla,.cc-ficha{width:100%;border-collapse:collapse;margin:1em 0}.cc-tabla th,.cc-tabla td,.cc-ficha th,.cc-ficha td{border:1px solid #cbd5e0;padding:.55em .7em;text-align:left;vertical-align:top}
+.cc-tabla thead th{background:#14213d;color:#fff}.cc-ficha th{background:#e8f1fb;white-space:nowrap}
+.cc-nota{background:#fff7e0;border:1px solid #f0cf7a;border-radius:8px;padding:.8em 1em;margin:1em 0}
+.cc-orden{background:#0e1626;color:#dbe6ff;border-radius:8px;padding:.6em 1em;font-family:Consolas,monospace;margin:.5em 0}
+.cc-reto{border:1px solid #cbd5e0;border-radius:8px;padding:.6em 1em;margin:.8em 0}.cc-b{background:#effaf3}.cc-m{background:#fffbea}.cc-e{background:#fdf1f1}
+.cc-pista{margin:.6em 0;background:#fff;border:1px dashed #94a3b8;border-radius:8px;padding:.5em .9em}.cc-pista summary{cursor:pointer;font-weight:600;color:#0b5cad}
+.cc-pista pre{white-space:pre-wrap;background:#f6f8fb;padding:.8em;border-radius:6px}
+.cc-dl dt{font-weight:700;margin-top:.7em}.cc-dl dd{margin:0 0 0 1em}
+kbd{background:#eef2f7;border:1px solid #b6c2d1;border-radius:4px;padding:.1em .45em;font-family:inherit;color:#111}
+@media(max-width:640px){.cc-tabla{display:block;overflow-x:auto}.cc-ficha,.cc-ficha tbody,.cc-ficha tr,.cc-ficha th,.cc-ficha td{display:block;width:auto}}
+</style>
+<script>
+/* Si el tutorial se abre junto al simulador fuera de GitHub (en el ordenador o en un servidor del centro),
+   los botones abren ese simulador y no el publicado. */
+document.addEventListener("DOMContentLoaded",function(){
+  if(location.host==="leobotmanuel.github.io"||!/\/tutorial\/(html\/)?[^\/]*$/.test(location.pathname))return;
+  var web="https://leobotmanuel.github.io/SimuladorRobotCoCube/",base=/\/html\/[^\/]*$/.test(location.pathname)?"../../":"../";
+  document.querySelectorAll('a[href^="'+web+'"]').forEach(function(a){a.href=base+"index.html"+a.getAttribute("href").slice(web.length);});
+});
+</script>
+</head>
+<body class="exe-export exe-web-site">
+<script>document.body.className+=" js"</script>
+<div class="exe-content exe-export pre-js siteNav-hidden"><a href="#20261230120000P0000L" id="skipNav">Saltar al contenido</a> <nav id="siteNav">
+<ul>
+<li> <a href="../index.html" class="main-node no-ch">Inicio</a>
+</li>
+<li> <a href="../html/conoce-el-simulador.html" class="daddy">Conoce el simulador</a>
+<ul class="other-section">
+<li> <a href="../html/la-pantalla.html" class="no-ch">La pantalla</a>
+</li>
+<li> <a href="../html/el-cocube-y-sus-modulos.html" class="no-ch">El CoCube y sus módulos</a>
+</li>
+</ul>
+</li>
+<li> <a href="../html/moverse-por-la-luna.html" class="daddy">Moverse por la Luna</a>
+<ul class="other-section">
+<li> <a href="../html/1-primer-paseo.html" class="no-ch">1 · Primer paseo</a>
+</li>
+<li> <a href="../html/2-coordenadas.html" class="no-ch">2 · Coordenadas</a>
+</li>
+<li> <a href="../html/3-habla-con-el-robot.html" class="no-ch">3 · Habla con el robot</a>
+</li>
+</ul>
+</li>
+<li> <a href="../html/la-pinza.html" class="daddy">La pinza</a>
+<ul class="other-section">
+<li> <a href="../html/4-recoge-y-entrega.html" class="no-ch">4 · Recoge y entrega</a>
+</li>
+<li> <a href="../html/5-trabajo-en-equipo.html" class="no-ch">5 · Trabajo en equipo</a>
+</li>
+</ul>
+</li>
+<li> <a href="../html/la-camara-que-aprende.html" class="daddy">La cámara que aprende</a>
+<ul class="other-section">
+<li> <a href="../html/6-ensena-a-la-camara.html" class="no-ch">6 · Enseña a la cámara</a>
+</li>
+<li> <a href="../html/7-clasifica-los-residuos.html" class="no-ch">7 · Clasifica los residuos</a>
+</li>
+<li> <a href="../html/8-y-si-cambia-la-luz.html" class="no-ch">8 · ¿Y si cambia la luz?</a>
+</li>
+<li> <a href="../html/9-examina-tu-modelo.html" class="no-ch">9 · Examina tu modelo</a>
+</li>
+<li> <a href="../html/10-de-la-imagen-al-mapa.html" class="no-ch">10 · De la imagen al mapa</a>
+</li>
+<li> <a href="../html/del-simulador-al-robot-real.html" class="no-ch">Del simulador al robot real</a>
+</li>
+</ul>
+</li>
+<li> <a href="../html/reto-final-artemis-limpia.html" class="no-ch">Reto final: Artemis limpia</a>
+</li>
+<li> <a href="../html/autoevaluacion.html" class="no-ch">Autoevaluación</a>
+</li>
+<li class="active"> <a href="../html/para-el-profesorado.html" class="active no-ch">Para el profesorado</a>
+</li>
+<li> <a href="../html/para-saber-mas.html" class="no-ch">Para saber más</a>
+</li>
+</ul>
+</nav><main id="20261230120000P0000L" class="page"> <div id="exe-client-search" data-block-order-string="Caja %e" data-no-results-string="Sin resultados.">
+</div>
+<header class="main-header">
+<div class="package-header"><p class="package-title">CoCube en la Luna · Tutorial del simulador</p>
+<p class="package-subtitle">Misiones, pinza y una cámara que aprende</p></div>
+<div class="page-header"><h1 class="page-title">Para el profesorado</h1></div>
+</header><div id="page-content-20261230120000P0000L" class="page-content">
+<article id="20261230120000B0004P" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/guide.svg" alt="" style="display:block;object-fit:contain;">
+</div>
+<h1 class="box-title">Preparar la sesión</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20261230120000I0004Q" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20261230120000I0004Q&quot;}">
+<div class="exe-text-template"><div class="textIdeviceContent"><div class="exe-text-activity"><div><div class="exe-text"><ul><li><strong>Equipos</strong>: uno por pareja, con Chrome o Edge. El dictado por voz necesita permiso para el micrófono y conexión.</li>
+<li><strong>Proyector</strong>: a 1920 × 1080 caben a la vez el mapa, el registro, la planificación y la cámara.</li>
+<li><strong>Privacidad</strong>: no hay registro ni cuentas. Lo que aprende la cámara se guarda solo en ese navegador; en equipos compartidos, usad «Borrar memoria» al terminar.</li>
+<li><strong>Compartir modelos</strong>: con «Guardar modelo» y «Cargar modelo» puedes repartir un modelo con trampa para que lo diagnostiquen.</li></ul></div></div></div></div></div>
+</div>
+</div>
+</article><article id="20261230120000B0004R" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/chrono.svg" alt="" style="display:block;object-fit:contain;">
+</div>
+<h1 class="box-title">Temporalización orientativa</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20261230120000I0004S" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20261230120000I0004S&quot;}">
+<div class="exe-text-template"><div class="textIdeviceContent"><div class="exe-text-activity"><div><div class="exe-text"><table class="cc-tabla"><thead><tr><th>Sesión</th><th>1.º y 2.º ESO</th><th>3.º y 4.º ESO</th><th>Bachillerato</th></tr></thead><tbody>
+<tr><td>1</td><td>La pantalla y act. 1</td><td>La pantalla y act. 2</td><td>La pantalla y act. 3</td></tr><tr><td>2</td><td>Act. 2</td><td>Act. 3</td><td>Act. 5</td></tr><tr><td>3</td><td>Act. 3 y 4</td><td>Act. 5</td><td>Act. 6</td></tr>
+<tr><td>4</td><td>Act. 6</td><td>Act. 6 y 7</td><td>Act. 8</td></tr><tr><td>5</td><td>Act. 7 y autoevaluación</td><td>Act. 8</td><td>Act. 9</td></tr><tr><td>6</td><td>–</td><td>Reto final</td><td>Act. 10</td></tr><tr><td>7</td><td>–</td><td>–</td><td>Reto final</td></tr></tbody></table></div></div></div></div></div>
+</div>
+</div>
+</article><article id="20261230120000B0004T" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/book.svg" alt="" style="display:block;object-fit:contain;">
+</div>
+<h1 class="box-title">Relación con el currículo</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20261230120000I0004U" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20261230120000I0004U&quot;}">
+<div class="exe-text-template"><div class="textIdeviceContent"><div class="exe-text-activity"><div><div class="exe-text"><p>Orientación general para programar. Los criterios de evaluación concretos dependen de cada comunidad autónoma.</p>
+<table class="cc-tabla"><thead><tr><th>Materia</th><th>Contenidos que se trabajan</th></tr></thead><tbody>
+<tr><td>Tecnología y Digitalización</td><td>Pensamiento computacional, robótica, sensores y actuadores</td></tr>
+<tr><td>Tecnología (4.º de ESO)</td><td>Control, automatización e introducción a la IA</td></tr>
+<tr><td>Digitalización</td><td>Uso crítico y ético de la tecnología, sesgos</td></tr>
+<tr><td>Matemáticas</td><td>Plano cartesiano, funciones, proporcionalidad, trigonometría, estadística</td></tr>
+<tr><td>Tecnología e Ingeniería (Bachillerato)</td><td>Sistemas automáticos, realimentación, inteligencia artificial</td></tr></tbody></table></div></div></div></div></div>
+</div>
+</div>
+</article><article id="20261230120000B0004V" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/think.svg" alt="" style="display:block;object-fit:contain;">
+</div>
+<h1 class="box-title">Claves de respuesta y debate</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20261230120000I0004W" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20261230120000I0004W&quot;}">
+<div class="exe-text-template"><div class="textIdeviceContent"><div class="exe-text-activity"><div><div class="exe-text"><ul><li><strong>Act. 3, paso 2</strong>: si todos fuesen al mismo punto, se estorbarían. El planificador los reparte en corro.</li>
+<li><strong>Act. 5</strong>: con tres muestras y dos robots, la aceleración queda por debajo de 2, porque el reparto no es exacto.</li>
+<li><strong>Act. 6, experto</strong>: la cámara no puede notar el error. Buen momento para hablar de calidad de los datos.</li>
+<li><strong>Act. 8</strong>: entrenada solo al sol, ronda el 100 % al sol, baja mucho en penumbra (en torno al 40 % con el umbral al 60 %) y casi no reconoce nada en sombra. Con ejemplos de las tres luces vuelve a rondar el 100 % en todas. Los valores varían en cada examen.</li>
+<li><strong>Act. 9, experto</strong>: con residuos peligrosos suele convenir más exhaustividad, aunque se aparten algunos inofensivos.</li></ul></div></div></div></div></div>
+</div>
+</div>
+</article><article id="20261230120000B0004X" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/alert.svg" alt="" style="display:block;object-fit:contain;">
+</div>
+<h1 class="box-title">Cráteres y choques</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20261230120000I0004Y" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20261230120000I0004Y&quot;}">
+<div class="exe-text-template"><div class="textIdeviceContent"><div class="exe-text-activity"><div><div class="exe-text"><ul><li>Todos los cráteres, también los grises pequeños, están prohibidos para las órdenes, los clics y los trayectos dibujados. Solo se entra conduciendo a mano.</li>
+<li>Los robots del simulador mantienen siempre una distancia mínima, también en control manual.</li>
+<li><strong>Con robots reales</strong>, las rutas también rodean los cráteres, pero ceder el paso solo funciona en el simulador: vigilad los cruces y tened la PARADA a mano.</li></ul></div></div></div></div></div>
+</div>
+</div>
+</article><article id="20261230120000B0004Z" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/alert.svg" alt="" style="display:block;object-fit:contain;">
+</div>
+<h1 class="box-title">Lo que el simulador simplifica</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20261230120000I00050" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20261230120000I00050&quot;}">
+<div class="exe-text-template"><div class="textIdeviceContent"><div class="exe-text-activity"><div><div class="exe-text"><p>Conviene decirlo en clase: cada robot conoce al instante la posición del otro, las ruedas no patinan, las sombras no confunden a la cámara, unos objetos no tapan a otros, y su «imagen» se resume en seis números. Un clasificador real trabaja con muchas más características.</p></div></div></div></div></div>
+</div>
+</div>
+</article>
+</div></main><div class="nav-buttons">
+<a href="../html/autoevaluacion.html" title="Anterior" class="nav-button nav-button-left"><span>Anterior</span></a>
+<a href="../html/para-saber-mas.html" title="Siguiente" class="nav-button nav-button-right"><span>Siguiente</span></a>
+</div>
+<footer id="siteFooter"><div id="siteFooterContent"> <div id="packageLicense" class="cc cc-by-nc-nd"> <p> <span class="license-label">Licencia: </span><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" class="license">Creative Commons: Reconocimiento - sin obra derivada - no comercial 4.0</a></p>
+</div>
+</div></footer>
+</div>
+<p id="made-with-eXe"> <a href="https://exelearning.net/" target="_blank" rel="noopener"> <span>Creado con eXeLearning <span>(Ventana nueva)</span></span></a></p>
+</body>
+</html>

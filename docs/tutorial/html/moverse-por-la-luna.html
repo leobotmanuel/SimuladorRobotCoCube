@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es" id="exe-20261230120000P00005">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="eXeLearning">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="exe-pass-score" content="5">
+<link rel="license" type="text/html" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<title>Moverse por la Luna | CoCube en la Luna · Tutorial del simulador</title>
+<link rel="icon" type="image/x-icon" href="../libs/favicon.ico">
+<meta name="description" content="Tutorial con diez actividades y un reto final para manejar el simulador web del robot CoCube en Secundaria y Bachillerato.">
+<script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../search_index.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><link rel="stylesheet" href="../libs/bootstrap/bootstrap.min.css">
+<script src="../idevices/text/text.js"></script><link rel="stylesheet" href="../idevices/text/text.css">
+<script src="../libs/exe_atools/exe_atools.js"> </script><link rel="stylesheet" href="../libs/exe_atools/exe_atools.css">
+<link rel="stylesheet" href="../content/css/base.css"><script src="../theme/style.js"> </script><link rel="stylesheet" href="../theme/style.css">
+<script src="../libs/exe_math/tex-mml-svg.js"> </script>
+<style>
+.cc-lead{font-size:1.15em}
+.cc-btn a{display:inline-block;background:#0b5cad;color:#fff!important;padding:.7em 1.2em;border-radius:8px;text-decoration:none;font-weight:600}
+.cc-btn a:hover,.cc-btn a:focus{background:#083f78}
+.cc-fig{margin:1.2em 0;text-align:center}.cc-fig img{border-radius:8px}.cc-fig figcaption{font-size:.9em;color:#4a5568;margin-top:.4em}
+.cc-tabla,.cc-ficha{width:100%;border-collapse:collapse;margin:1em 0}.cc-tabla th,.cc-tabla td,.cc-ficha th,.cc-ficha td{border:1px solid #cbd5e0;padding:.55em .7em;text-align:left;vertical-align:top}
+.cc-tabla thead th{background:#14213d;color:#fff}.cc-ficha th{background:#e8f1fb;white-space:nowrap}
+.cc-nota{background:#fff7e0;border:1px solid #f0cf7a;border-radius:8px;padding:.8em 1em;margin:1em 0}
+.cc-orden{background:#0e1626;color:#dbe6ff;border-radius:8px;padding:.6em 1em;font-family:Consolas,monospace;margin:.5em 0}
+.cc-reto{border:1px solid #cbd5e0;border-radius:8px;padding:.6em 1em;margin:.8em 0}.cc-b{background:#effaf3}.cc-m{background:#fffbea}.cc-e{background:#fdf1f1}
+.cc-pista{margin:.6em 0;background:#fff;border:1px dashed #94a3b8;border-radius:8px;padding:.5em .9em}.cc-pista summary{cursor:pointer;font-weight:600;color:#0b5cad}
+.cc-pista pre{white-space:pre-wrap;background:#f6f8fb;padding:.8em;border-radius:6px}
+.cc-dl dt{font-weight:700;margin-top:.7em}.cc-dl dd{margin:0 0 0 1em}
+kbd{background:#eef2f7;border:1px solid #b6c2d1;border-radius:4px;padding:.1em .45em;font-family:inherit;color:#111}
+@media(max-width:640px){.cc-tabla{display:block;overflow-x:auto}.cc-ficha,.cc-ficha tbody,.cc-ficha tr,.cc-ficha th,.cc-ficha td{display:block;width:auto}}
+</style>
+<script>
+/* Si el tutorial se abre junto al simulador fuera de GitHub (en el ordenador o en un servidor del centro),
+   los botones abren ese simulador y no el publicado. */
+document.addEventListener("DOMContentLoaded",function(){
+  if(location.host==="leobotmanuel.github.io"||!/\/tutorial\/(html\/)?[^\/]*$/.test(location.pathname))return;
+  var web="https://leobotmanuel.github.io/SimuladorRobotCoCube/",base=/\/html\/[^\/]*$/.test(location.pathname)?"../../":"../";
+  document.querySelectorAll('a[href^="'+web+'"]').forEach(function(a){a.href=base+"index.html"+a.getAttribute("href").slice(web.length);});
+});
+</script>
+</head>
+<body class="exe-export exe-web-site">
+<script>document.body.className+=" js"</script>
+<div class="exe-content exe-export pre-js siteNav-hidden"><a href="#20261230120000P00005" id="skipNav">Saltar al contenido</a> <nav id="siteNav">
+<ul>
+<li> <a href="../index.html" class="main-node no-ch">Inicio</a>
+</li>
+<li> <a href="../html/conoce-el-simulador.html" class="daddy">Conoce el simulador</a>
+<ul class="other-section">
+<li> <a href="../html/la-pantalla.html" class="no-ch">La pantalla</a>
+</li>
+<li> <a href="../html/el-cocube-y-sus-modulos.html" class="no-ch">El CoCube y sus módulos</a>
+</li>
+</ul>
+</li>
+<li class="active"> <a href="../html/moverse-por-la-luna.html" class="active daddy">Moverse por la Luna</a>
+<ul class="other-section">
+<li> <a href="../html/1-primer-paseo.html" class="no-ch">1 · Primer paseo</a>
+</li>
+<li> <a href="../html/2-coordenadas.html" class="no-ch">2 · Coordenadas</a>
+</li>
+<li> <a href="../html/3-habla-con-el-robot.html" class="no-ch">3 · Habla con el robot</a>
+</li>
+</ul>
+</li>
+<li> <a href="../html/la-pinza.html" class="daddy">La pinza</a>
+<ul class="other-section">
+<li> <a href="../html/4-recoge-y-entrega.html" class="no-ch">4 · Recoge y entrega</a>
+</li>
+<li> <a href="../html/5-trabajo-en-equipo.html" class="no-ch">5 · Trabajo en equipo</a>
+</li>
+</ul>
+</li>
+<li> <a href="../html/la-camara-que-aprende.html" class="daddy">La cámara que aprende</a>
+<ul class="other-section">
+<li> <a href="../html/6-ensena-a-la-camara.html" class="no-ch">6 · Enseña a la cámara</a>
+</li>
+<li> <a href="../html/7-clasifica-los-residuos.html" class="no-ch">7 · Clasifica los residuos</a>
+</li>
+<li> <a href="../html/8-y-si-cambia-la-luz.html" class="no-ch">8 · ¿Y si cambia la luz?</a>
+</li>
+<li> <a href="../html/9-examina-tu-modelo.html" class="no-ch">9 · Examina tu modelo</a>
+</li>
+<li> <a href="../html/10-de-la-imagen-al-mapa.html" class="no-ch">10 · De la imagen al mapa</a>
+</li>
+<li> <a href="../html/del-simulador-al-robot-real.html" class="no-ch">Del simulador al robot real</a>
+</li>
+</ul>
+</li>
+<li> <a href="../html/reto-final-artemis-limpia.html" class="no-ch">Reto final: Artemis limpia</a>
+</li>
+<li> <a href="../html/autoevaluacion.html" class="no-ch">Autoevaluación</a>
+</li>
+<li> <a href="../html/para-el-profesorado.html" class="no-ch">Para el profesorado</a>
+</li>
+<li> <a href="../html/para-saber-mas.html" class="no-ch">Para saber más</a>
+</li>
+</ul>
+</nav><main id="20261230120000P00005" class="page"> <div id="exe-client-search" data-block-order-string="Caja %e" data-no-results-string="Sin resultados.">
+</div>
+<header class="main-header">
+<div class="package-header"><p class="package-title">CoCube en la Luna · Tutorial del simulador</p>
+<p class="package-subtitle">Misiones, pinza y una cámara que aprende</p></div>
+<div class="page-header"><h1 class="page-title">Moverse por la Luna</h1></div>
+</header><div id="page-content-20261230120000P00005" class="page-content">
+<article id="20261230120000B00017" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/geography.svg" alt="" style="display:block;object-fit:contain;">
+</div>
+<h1 class="box-title">Tres maneras de dar órdenes</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20261230120000I00018" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20261230120000I00018&quot;}">
+<div class="exe-text-template"><div class="textIdeviceContent"><div class="exe-text-activity"><div><div class="exe-text"><p>Un robot se puede manejar con más o menos autonomía. En este bloque probarás tres niveles:</p>
+<ul><li><a href="../html/1-primer-paseo.html">Actividad 1</a>: tú conduces, segundo a segundo.</li><li><a href="../html/2-coordenadas.html">Actividad 2</a>: tú marcas el destino y el robot calcula cómo llegar.</li><li><a href="../html/3-habla-con-el-robot.html">Actividad 3</a>: tú dices lo que quieres con palabras y el robot propone un plan.</li></ul></div></div></div></div></div>
+</div>
+</div>
+</article>
+</div></main><div class="nav-buttons">
+<a href="../html/el-cocube-y-sus-modulos.html" title="Anterior" class="nav-button nav-button-left"><span>Anterior</span></a>
+<a href="../html/1-primer-paseo.html" title="Siguiente" class="nav-button nav-button-right"><span>Siguiente</span></a>
+</div>
+<footer id="siteFooter"><div id="siteFooterContent"> <div id="packageLicense" class="cc cc-by-nc-nd"> <p> <span class="license-label">Licencia: </span><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" class="license">Creative Commons: Reconocimiento - sin obra derivada - no comercial 4.0</a></p>
+</div>
+</div></footer>
+</div>
+<p id="made-with-eXe"> <a href="https://exelearning.net/" target="_blank" rel="noopener"> <span>Creado con eXeLearning <span>(Ventana nueva)</span></span></a></p>
+</body>
+</html>

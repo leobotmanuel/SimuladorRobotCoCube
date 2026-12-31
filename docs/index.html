@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2215%22 fill=%22%23c9d3e6%22/%3E%3Crect x=%2210%22 y=%2210%22 width=%2212%22 height=%2212%22 fill=%22%233ddc84%22/%3E%3C/svg%3E">
+<meta name="description" content="Simulador web del robot CoCube: misiones en la Luna con pinza, cámara que aprende y órdenes en español.">
+<title>Club Robótica Granada · Centro de Control Lunar</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="moon"></span>
+    <div>
+      <h1>CLUB ROBÓTICA GRANADA - CENTRO DE CONTROL LUNAR</h1>
+      <small>CLUB ROBÓTICA GRANADA · ESP32 STEAMakers AI + CoCube</small>
+    </div>
+  </div>
+  <div class="status">
+    <span id="st-link" class="pill off">ENLACE</span>
+    <span id="st-ai" class="pill off">IA</span>
+    <span id="st-robots" class="pill">0 COCUBE</span>
+    <span id="st-mic" class="pill mic hidden" title="Micrófono de la placa · doble palmada = PARADA"><i></i>MIC</span>
+    <span id="st-clock" class="clock">T+00:00:00</span>
+    <span id="sim-speed" class="seg" role="group" aria-label="Velocidad de la simulación" title="Velocidad de la simulación"><button data-v="1" class="on" aria-pressed="true">×1</button><button data-v="2" aria-pressed="false">×2</button><button data-v="4" aria-pressed="false">×4</button></span>
+    <a class="btn" href="tutorial/index.html" target="_blank" rel="noopener">📘 Tutorial</a>
+    <button id="btn-ayuda" title="Cómo se maneja el simulador (F1)">❔ Ayuda</button>
+    <button id="btn-home" class="home" title="Vuelve a empezar: quita objetos y muestras, borra trayectorias y lleva los 2 CoCube a la Base Artemis sin pinza ni cámara">⌂ INICIO</button>
+    <button id="btn-stop" class="stop" title="Parada general (barra espaciadora)">■ PARADA</button>
+  </div>
+</header>
+
+<div id="scene" class="scene hidden" role="status">🎬 <b></b><span>El tapete ya está preparado. Sigue los pasos del tutorial.</span><button class="mini" aria-label="Cerrar aviso">✕</button></div>
+
+<main>
+  <section class="col map-col">
+    <div class="panel map-panel">
+      <h2><span id="map-name">Superficie lunar</span> <small id="map-hint">toca o haz clic = ir a un punto · arrastra = dibujar el trayecto</small></h2>
+      <div class="map-box"><canvas id="map" width="700" height="560" aria-label="Mapa del tapete lunar con los CoCube"></canvas></div>
+      <div class="map-opts">
+        <span class="legend" id="legend"></span>
+        <span class="sep"></span>
+        <label class="check"><input id="draw-obj" type="checkbox" checked><span class="shape sq"></span>Objetos</label>
+        <label class="check"><input id="draw-mue" type="checkbox" checked><span class="shape ci"></span>Muestras</label>
+        <label class="check"><input id="draw-res" type="checkbox" checked><span class="shape re"></span>Residuos</label>
+      </div>
+    </div>
+    <div class="panel log-panel">
+      <h2 class="with-btn">Registro de la misión <span><button id="csv" class="mini" title="Posición de cada robot cada medio segundo, para una hoja de cálculo">Datos CSV</button> <button id="log-save" class="mini" title="Guarda los mensajes en un archivo de texto">Guardar</button> <button id="log-clear" class="mini" title="Borra los mensajes del registro">Borrar</button></span></h2>
+      <div id="log" class="log" role="log"></div>
+    </div>
+  </section>
+
+  <section class="col">
+    <div class="panel">
+      <h2>Flota CoCube</h2>
+      <div id="robots" class="robots"><p class="muted">Esperando telemetría…</p></div>
+      <h3>Módulos montados</h3>
+      <div id="grip-draw" class="grip-draw"><span class="muted tiny">esperando a los CoCube…</span></div>
+      <div class="drive">
+        <div>
+          <div class="pad">
+            <button data-c="F" aria-label="Avanzar">▲</button>
+            <button data-c="L" aria-label="Girar a la izquierda">◄</button><button data-c="S" class="mid" aria-label="Parar">■</button><button data-c="R" aria-label="Girar a la derecha">►</button>
+            <button data-c="B" aria-label="Retroceder">▼</button>
+          </div>
+          <label class="speed">Velocidad <input id="speed" type="range" min="10" max="100" value="50"><span id="speed-v">50</span></label>
+        </div>
+        <div class="grip">
+          <h3>Pinza <span id="grip-state" class="muted">—</span></h3>
+          <div class="row">
+            <button id="btn-grip-open" title="Abrir pinza (tecla Q)">⟨ ⟩ Abrir</button>
+            <button id="btn-grip-close" title="Cerrar pinza (tecla E)">⟩⟨ Cerrar</button>
+          </div>
+          <label class="speed">Ángulo <input id="grip-deg" type="range" min="0" max="70" value="35"><span id="grip-deg-v">35°</span></label>
+          <div class="opts">
+            <label class="check"><input id="trail-on" type="checkbox" checked> Trayectoria</label>
+            <button id="btn-trail-clear" class="small" title="Borra el rastro dibujado de todos los robots">Borrar</button>
+          </div>
+        </div>
+      </div>
+      <p class="muted tiny">Teclado: W A S D conducir · Q abrir / E cerrar pinza · ESPACIO parada general</p>
+    </div>
+
+    <div class="panel objs">
+      <h2>Objetos para recoger</h2>
+      <div class="obj-gen">
+        <button id="obj-gen" title="Coloca al azar 3 objetos cuadrados y 3 muestras redondas, rojos, magentas y cian, lejos de los cráteres, de los puntos y de los robots">🎲 Generar 3 objetos y 3 muestras</button>
+        <button id="res-gen" title="Coloca al azar una lata, una botella y un cartón">♻️ Generar 3 residuos</button>
+        <button id="obj-clear">Quitar todos</button>
+      </div>
+      <div class="obj-form">
+        <label>Tipo <select id="obj-tipo"><option value="objeto">■ Objeto</option><option value="muestra">● Muestra</option><option value="residuo">♻ Residuo</option></select></label>
+        <label><span id="obj-color-label">Color</span> <select id="obj-color"><option value="rojo">Rojo</option><option value="magenta">Magenta</option><option value="cian">Cian</option></select></label>
+        <label>Nombre <input id="obj-name" placeholder="Objeto rojo" maxlength="24"></label>
+        <label>X <input id="obj-x" type="number" min="0" step="1"></label>
+        <label>Y <input id="obj-y" type="number" min="0" step="1"></label>
+        <button id="obj-add">Añadir</button>
+        <button id="obj-place" title="El próximo toque o clic en el mapa coloca el objeto">Colocar en el mapa</button>
+      </div>
+      <div id="obj-list" class="obj-list"></div>
+      <p class="muted tiny">La pinza no tiene sensor: al cerrarse, la web da por cogido lo que esté justo delante. Es una estimación por posición.</p>
+    </div>
+  </section>
+
+  <section class="col">
+    <div class="panel">
+      <h2>Planificación de la misión (IA)</h2>
+      <div class="ai-row">
+        <input id="ai-text" placeholder="Ej.: el CoCube 1 explora el cráter y vuelve a la base" aria-label="Orden para los CoCube">
+        <button id="btn-mic" title="Dictar por voz" aria-label="Dictar por voz">🎤</button>
+        <button id="btn-ai">Planificar</button>
+      </div>
+      <div id="ai-result" class="ai-result hidden">
+        <p id="ai-expl"></p>
+        <ol id="ai-steps"></ol>
+        <div class="row">
+          <button id="btn-exec" class="go">✔ Aprobar y ejecutar</button>
+          <button id="btn-discard">Descartar</button>
+        </div>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Cámara <small id="cam-who"></small></h2>
+      <div id="cam-off">
+        <div class="cam-espera" role="status"><span>📷</span><b>Esperando montaje</b><small>Ningún CoCube lleva la cámara</small></div>
+        <button id="cam-mount" class="wide">📷 Montar la cámara</button>
+      </div>
+      <div id="cam-on" class="hidden">
+        <div class="cam-top">
+          <canvas id="cam-view" width="400" height="300" aria-label="Imagen de la cámara del CoCube"></canvas>
+          <div class="cam-ctl">
+            <div id="cam-modo" class="seg" role="group" aria-label="Modo de la cámara"><button data-m="color">Color</button><button data-m="aprender">Aprendizaje</button></div>
+            <label class="fld">Luz <select id="cam-luz"></select></label>
+            <label class="fld">Umbral de confianza <span><input id="cam-umbral" type="range" min="20" max="95" step="5" value="60"><output id="cam-umbral-v">60 %</output></span></label>
+            <label class="fld">Poner delante <span><select id="cam-kind"></select><button id="cam-put" title="Coloca el objeto delante de la cámara">Poner</button></span></label>
+          </div>
+        </div>
+        <table id="cam-data" class="cam-data"><thead><tr><th>ID</th><th>Etiqueta</th><th>Confianza</th><th>x</th><th>y</th><th>ancho</th><th>alto</th></tr></thead><tbody></tbody></table>
+        <div class="cam-op"><label class="check"><input id="cam-curiosa" type="checkbox"> Preguntar por lo que no conozca</label>
+          <label class="check" title="Al conducir a mano un CoCube con cámara y sin pinza, se para a 72 unidades de lo que ve"><input id="cam-dist" type="checkbox"> Guardar distancia</label></div>
+        <h3>Visto por la cámara</h3>
+        <div id="cam-vistos" class="obj-list"><span class="muted tiny">Todavía nada.</span></div>
+        <div id="cam-learn">
+          <h3>Enseñar un objeto <span id="cam-count" class="muted"></span></h3>
+          <div class="ai-row">
+            <input id="cam-name" placeholder="Nombre, por ejemplo: Lata" maxlength="24" aria-label="Nombre de lo que vas a enseñar">
+            <button id="cam-train" class="go" title="Un toque guarda 5 ejemplos; si lo mantienes pulsado, guarda más">🎓 Aprender</button>
+          </div>
+          <div id="cam-model" class="obj-list"></div>
+          <div class="obj-gen">
+            <button id="cam-exam" class="small">📊 Examinar</button>
+            <button id="cam-quick" class="small" title="Enseña de golpe las 9 cosas del simulador con la luz actual">⚡ Aprender todo</button>
+            <button id="cam-export" class="small">Guardar modelo</button>
+            <button id="cam-import" class="small">Cargar modelo</button><input id="cam-file" type="file" accept=".json,application/json" hidden>
+            <button id="cam-forget" class="small">Borrar memoria</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel hidden" id="cam-panel">
+      <h2>Telescopio (cámara ESP32-S3)</h2>
+      <img id="cam" alt="Vídeo de la cámara">
+    </div>
+    <div id="pregunta" class="panel hidden" role="alertdialog" aria-labelledby="pr-t" aria-describedby="pr-d">
+      <div class="pr-cab"><canvas id="pr-img" width="96" height="96" aria-label="Imagen de lo que ve la cámara"></canvas><div><b id="pr-t"></b><p id="pr-d"></p></div></div>
+      <label class="fld">¿Qué es? <input id="pr-n" list="pr-lista" maxlength="24" placeholder="Escribe su nombre (o déjalo vacío)" autocomplete="off"></label><datalist id="pr-lista"></datalist>
+      <label class="fld">¿Qué hacemos? <select id="pr-que"></select></label>
+      <p id="pr-nota" class="muted tiny"></p>
+      <div class="row"><button id="pr-si" class="go">🎓 Aprender</button><button id="pr-no">Ignorar</button></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="exam"><h2>Examen de la cámara</h2><div id="exam-body"></div><button id="exam-close">Cerrar</button></dialog>
+<dialog id="ayuda" aria-labelledby="ay-titulo">
+  <div class="ay-cab"><h2 id="ay-titulo">Ayuda del simulador</h2><a class="btn" href="tutorial/index.html" target="_blank" rel="noopener">📘 Tutorial completo</a><button id="ay-cerrar">Cerrar</button></div>
+  <div class="ay-cuerpo"><nav id="ay-temas" aria-label="Temas de ayuda"></nav><div id="ay-texto" tabindex="0"></div></div>
+</dialog>
+<div id="visita" class="hidden" role="dialog" aria-labelledby="vi-t" aria-describedby="vi-d"><small id="vi-n"></small><b id="vi-t"></b><p id="vi-d"></p>
+  <div class="row"><button id="vi-antes">Anterior</button><button id="vi-sig" class="go">Siguiente</button><button id="vi-fin">Salir</button></div></div>
+<script src="app.js"></script>
+<script src="suelo.js"></script>
+<script src="lugares.js"></script>
+<script src="camara.js"></script>
+<script src="extras.js"></script>
+<script src="ayuda.js"></script>
+</body>
+</html>

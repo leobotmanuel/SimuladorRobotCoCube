@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es" id="exe-20261230120000P0000C">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="eXeLearning">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="exe-pass-score" content="5">
+<link rel="license" type="text/html" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<title>La cámara que aprende | CoCube en la Luna · Tutorial del simulador</title>
+<link rel="icon" type="image/x-icon" href="../libs/favicon.ico">
+<meta name="description" content="Tutorial con diez actividades y un reto final para manejar el simulador web del robot CoCube en Secundaria y Bachillerato.">
+<script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../search_index.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><link rel="stylesheet" href="../libs/bootstrap/bootstrap.min.css">
+<script src="../idevices/text/text.js"></script><link rel="stylesheet" href="../idevices/text/text.css">
+<script src="../idevices/relate/relate.js"></script><link rel="stylesheet" href="../idevices/relate/relate.css">
+<script src="../libs/jquery-ui/jquery-ui.min.js"> </script>
+<script src="../libs/exe_atools/exe_atools.js"> </script><link rel="stylesheet" href="../libs/exe_atools/exe_atools.css">
+<link rel="stylesheet" href="../content/css/base.css"><script src="../theme/style.js"> </script><link rel="stylesheet" href="../theme/style.css">
+<script src="../libs/exe_math/tex-mml-svg.js"> </script>
+<style>
+.cc-lead{font-size:1.15em}
+.cc-btn a{display:inline-block;background:#0b5cad;color:#fff!important;padding:.7em 1.2em;border-radius:8px;text-decoration:none;font-weight:600}
+.cc-btn a:hover,.cc-btn a:focus{background:#083f78}
+.cc-fig{margin:1.2em 0;text-align:center}.cc-fig img{border-radius:8px}.cc-fig figcaption{font-size:.9em;color:#4a5568;margin-top:.4em}
+.cc-tabla,.cc-ficha{width:100%;border-collapse:collapse;margin:1em 0}.cc-tabla th,.cc-tabla td,.cc-ficha th,.cc-ficha td{border:1px solid #cbd5e0;padding:.55em .7em;text-align:left;vertical-align:top}
+.cc-tabla thead th{background:#14213d;color:#fff}.cc-ficha th{background:#e8f1fb;white-space:nowrap}
+.cc-nota{background:#fff7e0;border:1px solid #f0cf7a;border-radius:8px;padding:.8em 1em;margin:1em 0}
+.cc-orden{background:#0e1626;color:#dbe6ff;border-radius:8px;padding:.6em 1em;font-family:Consolas,monospace;margin:.5em 0}
+.cc-reto{border:1px solid #cbd5e0;border-radius:8px;padding:.6em 1em;margin:.8em 0}.cc-b{background:#effaf3}.cc-m{background:#fffbea}.cc-e{background:#fdf1f1}
+.cc-pista{margin:.6em 0;background:#fff;border:1px dashed #94a3b8;border-radius:8px;padding:.5em .9em}.cc-pista summary{cursor:pointer;font-weight:600;color:#0b5cad}
+.cc-pista pre{white-space:pre-wrap;background:#f6f8fb;padding:.8em;border-radius:6px}
+.cc-dl dt{font-weight:700;margin-top:.7em}.cc-dl dd{margin:0 0 0 1em}
+kbd{background:#eef2f7;border:1px solid #b6c2d1;border-radius:4px;padding:.1em .45em;font-family:inherit;color:#111}
+@media(max-width:640px){.cc-tabla{display:block;overflow-x:auto}.cc-ficha,.cc-ficha tbody,.cc-ficha tr,.cc-ficha th,.cc-ficha td{display:block;width:auto}}
+</style>
+<script>
+/* Si el tutorial se abre junto al simulador fuera de GitHub (en el ordenador o en un servidor del centro),
+   los botones abren ese simulador y no el publicado. */
+document.addEventListener("DOMContentLoaded",function(){
+  if(location.host==="leobotmanuel.github.io"||!/\/tutorial\/(html\/)?[^\/]*$/.test(location.pathname))return;
+  var web="https://leobotmanuel.github.io/SimuladorRobotCoCube/",base=/\/html\/[^\/]*$/.test(location.pathname)?"../../":"../";
+  document.querySelectorAll('a[href^="'+web+'"]').forEach(function(a){a.href=base+"index.html"+a.getAttribute("href").slice(web.length);});
+});
+</script>
+</head>
+<body class="exe-export exe-web-site">
+<script>document.body.className+=" js"</script>
+<div class="exe-content exe-export pre-js siteNav-hidden"><a href="#20261230120000P0000C" id="skipNav">Saltar al contenido</a> <nav id="siteNav">
+<ul>
+<li> <a href="../index.html" class="main-node no-ch">Inicio</a>
+</li>
+<li> <a href="../html/conoce-el-simulador.html" class="daddy">Conoce el simulador</a>
+<ul class="other-section">
+<li> <a href="../html/la-pantalla.html" class="no-ch">La pantalla</a>
+</li>
+<li> <a href="../html/el-cocube-y-sus-modulos.html" class="no-ch">El CoCube y sus módulos</a>
+</li>
+</ul>
+</li>
+<li> <a href="../html/moverse-por-la-luna.html" class="daddy">Moverse por la Luna</a>
+<ul class="other-section">
+<li> <a href="../html/1-primer-paseo.html" class="no-ch">1 · Primer paseo</a>
+</li>
+<li> <a href="../html/2-coordenadas.html" class="no-ch">2 · Coordenadas</a>
+</li>
+<li> <a href="../html/3-habla-con-el-robot.html" class="no-ch">3 · Habla con el robot</a>
+</li>
+</ul>
+</li>
+<li> <a href="../html/la-pinza.html" class="daddy">La pinza</a>
+<ul class="other-section">
+<li> <a href="../html/4-recoge-y-entrega.html" class="no-ch">4 · Recoge y entrega</a>
+</li>
+<li> <a href="../html/5-trabajo-en-equipo.html" class="no-ch">5 · Trabajo en equipo</a>
+</li>
+</ul>
+</li>
+<li class="active"> <a href="../html/la-camara-que-aprende.html" class="active daddy">La cámara que aprende</a>
+<ul class="other-section">
+<li> <a href="../html/6-ensena-a-la-camara.html" class="no-ch">6 · Enseña a la cámara</a>
+</li>
+<li> <a href="../html/7-clasifica-los-residuos.html" class="no-ch">7 · Clasifica los residuos</a>
+</li>
+<li> <a href="../html/8-y-si-cambia-la-luz.html" class="no-ch">8 · ¿Y si cambia la luz?</a>
+</li>
+<li> <a href="../html/9-examina-tu-modelo.html" class="no-ch">9 · Examina tu modelo</a>
+</li>
+<li> <a href="../html/10-de-la-imagen-al-mapa.html" class="no-ch">10 · De la imagen al mapa</a>
+</li>
+<li> <a href="../html/del-simulador-al-robot-real.html" class="no-ch">Del simulador al robot real</a>
+</li>
+</ul>
+</li>
+<li> <a href="../html/reto-final-artemis-limpia.html" class="no-ch">Reto final: Artemis limpia</a>
+</li>
+<li> <a href="../html/autoevaluacion.html" class="no-ch">Autoevaluación</a>
+</li>
+<li> <a href="../html/para-el-profesorado.html" class="no-ch">Para el profesorado</a>
+</li>
+<li> <a href="../html/para-saber-mas.html" class="no-ch">Para saber más</a>
+</li>
+</ul>
+</nav><main id="20261230120000P0000C" class="page"> <div id="exe-client-search" data-block-order-string="Caja %e" data-no-results-string="Sin resultados.">
+</div>
+<header class="main-header">
+<div class="package-header"><p class="package-title">CoCube en la Luna · Tutorial del simulador</p>
+<p class="package-subtitle">Misiones, pinza y una cámara que aprende</p></div>
+<div class="page-header"><h1 class="page-title">La cámara que aprende</h1></div>
+</header><div id="page-content-20261230120000P0000C" class="page-content">
+<article id="20261230120000B0002J" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/think.svg" alt="" style="display:block;object-fit:contain;">
+</div>
+<h1 class="box-title">Cómo aprende una máquina</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20261230120000I0002K" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20261230120000I0002K&quot;}">
+<div class="exe-text-template"><div class="textIdeviceContent"><div class="exe-text-activity"><div><div class="exe-text"><p>Nadie le ha dicho a la cámara qué es una lata. Ni «es azul», ni «es un cilindro». Lo único que recibe son <strong>ejemplos con su nombre</strong>. A eso se le llama <strong>aprendizaje supervisado</strong>.</p>
+<table class="cc-tabla"><thead><tr><th>Fase</th><th>Qué hace la cámara</th><th>Qué haces tú</th></tr></thead><tbody>
+<tr><td><strong>1. Enseñar</strong></td><td>Mide cada imagen y guarda los números con su etiqueta.</td><td>Eliges los ejemplos y les pones nombre.</td></tr>
+<tr><td><strong>2. Reconocer</strong></td><td>Mide la imagen nueva y busca los ejemplos más parecidos.</td><td>Decides qué confianza mínima exiges.</td></tr>
+<tr><td><strong>3. Examinar</strong></td><td>Clasifica imágenes que no ha visto antes.</td><td>Compruebas en qué falla y vuelves a enseñar.</td></tr></tbody></table></div></div></div></div></div>
+</div>
+</div>
+</article><article id="20261230120000B0002L" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/technology.svg" alt="" style="display:block;object-fit:contain;">
+</div>
+<h1 class="box-title">Por dentro del simulador</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20261230120000I0002M" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20261230120000I0002M&quot;}">
+<div class="exe-text-template"><div class="textIdeviceContent"><div class="exe-text-activity"><div><div class="exe-text"><p>La cámara simulada convierte cada objeto en seis números: tres de color (rojo, verde y azul) y tres de forma (redondez, alargamiento y brillo). Cada medida lleva un poco de error, como en un sensor real, y el color cambia con la luz.</p>
+<p>Para reconocer algo busca los <strong>tres ejemplos más cercanos</strong> y elige la etiqueta que más se repite. Este método se llama <em>k vecinos más próximos</em>, con k = 3. Si ni el más cercano se parece lo suficiente, responde «desconocido».</p></div></div></div></div></div>
+</div>
+</div>
+</article><article id="20261230120000B0002N" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/explore.svg" alt="" style="display:block;object-fit:contain;">
+</div>
+<h1 class="box-title">Lo que se ve por la cámara</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20261230120000I0002O" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20261230120000I0002O&quot;}">
+<div class="exe-text-template"><div class="textIdeviceContent"><div class="exe-text-activity"><div><div class="exe-text"><p>La cámara muestra el tapete como lo vería un robot de verdad: el relieve, los cráteres y tres edificios. Conduce el CoCube 1 y búscalos.</p>
+<figure class="cc-fig"><img src="../content/resources/edificios.png" alt="Tres imágenes de la cámara: la cúpula de la Base Artemis, la torre de la antena y la marquesina del depósito de reciclaje" style="max-width:900px;width:100%;height:auto"><figcaption>Base Artemis y depósito de reciclaje: los robots entran. Antena: la rodean.</figcaption></figure>
+<p>Si los dos robots llevan cámara, se ve la del seleccionado. Si no la lleva ninguno, la ventana queda esperando el montaje.</p></div></div></div></div></div>
+</div>
+</div>
+</article><article id="20261230120000B0002P" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/observe.svg" alt="" style="display:block;object-fit:contain;">
+</div>
+<h1 class="box-title">Dos modos de mirar</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20261230120000I0002Q" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20261230120000I0002Q&quot;}">
+<div class="exe-text-template"><div class="textIdeviceContent"><div class="exe-text-activity"><div><div class="exe-text"><figure class="cc-fig"><img src="../content/resources/color.png" alt="Panel de la cámara en modo Color con un objeto rojo detectado" style="max-width:620px;width:100%;height:auto"><figcaption>En modo Color, la cámara devuelve la etiqueta de color y la caja que lo rodea.</figcaption></figure>
+<table class="cc-tabla"><thead><tr><th></th><th>Modo Color</th><th>Modo Aprendizaje</th></tr></thead><tbody>
+<tr><td><strong>Reconoce</strong></td><td>Una lista fija de colores</td><td>Lo que tú le enseñes</td></tr>
+<tr><td><strong>Hay que entrenar</strong></td><td>No</td><td>Sí</td></tr>
+<tr><td><strong>Distingue una lata de un objeto azul</strong></td><td>No</td><td>Sí</td></tr></tbody></table>
+<p>Las posiciones se dan en porcentaje: (0, 0) es la esquina superior izquierda de la imagen, (100, 100) la inferior derecha y (50, 50) el centro.</p></div></div></div></div></div>
+</div>
+</div>
+</article><article id="20261230120000B0002R" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/letters.svg" alt="" style="display:block;object-fit:contain;">
+</div>
+<h1 class="box-title">Vocabulario</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20261230120000I0002S" class="idevice_node relate" data-idevice-path="../idevices/relate/" data-idevice-type="relate">
+<div class="relaciona-IDevice"><div class="relaciona-instructions gameQP-instructions"><p>Une cada palabra con su significado.</p></div><div class="relaciona-DataGame js-hidden">{"typeGame": "Relaciona", "author": "", "randomCards": true, "instructions": "\u003cp>Une cada palabra con su significado.\u003c/p>", "showMinimize": false, "itinerary": {"showClue": false, "clueGame": "", "percentageClue": 40, "showCodeAccess": false, "codeAccess": "", "messageCodeAccess": ""}, "cardsGame": [{"url": "", "x": 0, "y": 0, "author": "", "alt": "", "audio": "", "color": "#000000", "backcolor": "#dbe9ff", "eText": "Etiqueta", "urlBk": "", "xBk": 0, "yBk": 0, "authorBk": "", "altBk": "", "audioBk": "", "colorBk": "#000000", "backcolorBk": "#fff1d6", "eTextBk": "Nombre%20que%20le%20das%20a%20un%20ejemplo"}, {"url": "", "x": 0, "y": 0, "author": "", "alt": "", "audio": "", "color": "#000000", "backcolor": "#dbe9ff", "eText": "Ejemplo", "urlBk": "", "xBk": 0, "yBk": 0, "authorBk": "", "altBk": "", "audioBk": "", "colorBk": "#000000", "backcolorBk": "#fff1d6", "eTextBk": "Imagen%20ya%20medida%20que%20guarda%20la%20c%C3%A1mara"}, {"url": "", "x": 0, "y": 0, "author": "", "alt": "", "audio": "", "color": "#000000", "backcolor": "#dbe9ff", "eText": "Confianza", "urlBk": "", "xBk": 0, "yBk": 0, "authorBk": "", "altBk": "", "audioBk": "", "colorBk": "#000000", "backcolorBk": "#fff1d6", "eTextBk": "Cu%C3%A1nto%20se%20parece%20a%20lo%20aprendido"}, {"url": "", "x": 0, "y": 0, "author": "", "alt": "", "audio": "", "color": "#000000", "backcolor": "#dbe9ff", "eText": "Umbral", "urlBk": "", "xBk": 0, "yBk": 0, "authorBk": "", "altBk": "", "audioBk": "", "colorBk": "#000000", "backcolorBk": "#fff1d6", "eTextBk": "Confianza%20m%C3%ADnima%20para%20aceptar%20una%20respuesta"}, {"url": "", "x": 0, "y": 0, "author": "", "alt": "", "audio": "", "color": "#000000", "backcolor": "#dbe9ff", "eText": "Modelo", "urlBk": "", "xBk": 0, "yBk": 0, "authorBk": "", "altBk": "", "audioBk": "", "colorBk": "#000000", "backcolorBk": "#fff1d6", "eTextBk": "Todo%20lo%20que%20la%20c%C3%A1mara%20ha%20aprendido"}], "isScorm": 0, "textButtonScorm": "Guardar puntuación", "repeatActivity": true, "weighted": 100, "textAfter": "", "version": 2, "percentajeCards": 100, "type": 1, "showSolution": true, "timeShowSolution": 3, "time": 3, "evaluation": false, "evaluationID": "", "id": "20261230120000I0002S", "msgs": {"msgSubmit": "Enviar", "msgClue": "¡Genial! La pista es:", "msgCodeAccess": "Código de acceso", "msgPlayStart": "Pulse aquí para jugar", "msgScore": "Puntuación", "msgErrors": "Errores", "msgHits": "Aciertos", "msgMinimize": "Minimizar", "msgMaximize": "Maximizar", "msgFullScreen": "Pantalla Completa", "msgExitFullScreen": "Salir del modo pantalla completa", "msgNoImage": "Pregunta sin imágenes", "msgEndGameScore": "Antes de guardar la puntuación comience la partida.", "msgScoreScorm": "La puntuación no se puede guardar porque esta página no forma parte  de un paquete SCORM.", "msgOnlySaveScore": "¡Sólo puede guardar la puntuación una vez!", "msgOnlySave": "Sólo puede guardar una vez", "msgInformation": "Información", "msgYouScore": "Su puntuación", "msgAuthor": "Autoría", "msgOnlySaveAuto": "Su puntuación se guardará después de cada pregunta. Sólo puede jugar una vez.", "msgSaveAuto": "Su puntuación se guardará automáticamente después de cada pregunta.", "msgSeveralScore": "Puede guardar la puntuación tantas veces como quiera", "msgYouLastScore": "La última puntuación guardada es", "msgActityComply": "Ya ha realizado esta actividad.", "msgPlaySeveralTimes": "Puede realizar esta actividad cuantas veces quiera", "msgClose": "Cerrar", "msgAudio": "Audio", "msgNumQuestions": "Número de tarjetas", "msgTryAgain": "Necesita al menos un %s% de respuestas correctas para conseguir la información. Vuelva a intentarlo.", "msgEndGameM": "Has completado el juego. Tu puntuación es %s.", "msgUncompletedActivity": "Actividad no completada", "msgSuccessfulActivity": "Actividad superada. Puntuación: %s", "msgUnsuccessfulActivity": "Actividad no superada. Puntuación: %s", "msgTypeGame": "Relaciona", "msgCheck": "Comprobar", "msgRestart": "Reiniciar", "msgTime": "Tiempo"}}</div><div class="game-evaluation-ids js-hidden" data-id="20261230120000I0002S" data-evaluationid=""></div><div class="relaciona-bns js-hidden">Su navegador no es compatible con esta herramienta</div></div>
+</div>
+</div>
+</article>
+</div></main><div class="nav-buttons">
+<a href="../html/5-trabajo-en-equipo.html" title="Anterior" class="nav-button nav-button-left"><span>Anterior</span></a>
+<a href="../html/6-ensena-a-la-camara.html" title="Siguiente" class="nav-button nav-button-right"><span>Siguiente</span></a>
+</div>
+<footer id="siteFooter"><div id="siteFooterContent"> <div id="packageLicense" class="cc cc-by-nc-nd"> <p> <span class="license-label">Licencia: </span><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" class="license">Creative Commons: Reconocimiento - sin obra derivada - no comercial 4.0</a></p>
+</div>
+</div></footer>
+</div>
+<p id="made-with-eXe"> <a href="https://exelearning.net/" target="_blank" rel="noopener"> <span>Creado con eXeLearning <span>(Ventana nueva)</span></span></a></p>
+</body>
+</html>

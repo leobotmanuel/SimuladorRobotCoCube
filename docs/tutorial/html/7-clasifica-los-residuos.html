@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es" id="exe-20261230120000P0000E">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="eXeLearning">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="exe-pass-score" content="5">
+<link rel="license" type="text/html" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<title>7 · Clasifica los residuos | CoCube en la Luna · Tutorial del simulador</title>
+<link rel="icon" type="image/x-icon" href="../libs/favicon.ico">
+<meta name="description" content="Tutorial con diez actividades y un reto final para manejar el simulador web del robot CoCube en Secundaria y Bachillerato.">
+<script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../search_index.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><link rel="stylesheet" href="../libs/bootstrap/bootstrap.min.css">
+<script src="../idevices/text/text.js"></script><link rel="stylesheet" href="../idevices/text/text.css">
+<script src="../idevices/form/form.js"></script><link rel="stylesheet" href="../idevices/form/form.css">
+<script src="../libs/exe_atools/exe_atools.js"> </script><link rel="stylesheet" href="../libs/exe_atools/exe_atools.css">
+<link rel="stylesheet" href="../content/css/base.css"><script src="../theme/style.js"> </script><link rel="stylesheet" href="../theme/style.css">
+<script src="../libs/exe_math/tex-mml-svg.js"> </script>
+<style>
+.cc-lead{font-size:1.15em}
+.cc-btn a{display:inline-block;background:#0b5cad;color:#fff!important;padding:.7em 1.2em;border-radius:8px;text-decoration:none;font-weight:600}
+.cc-btn a:hover,.cc-btn a:focus{background:#083f78}
+.cc-fig{margin:1.2em 0;text-align:center}.cc-fig img{border-radius:8px}.cc-fig figcaption{font-size:.9em;color:#4a5568;margin-top:.4em}
+.cc-tabla,.cc-ficha{width:100%;border-collapse:collapse;margin:1em 0}.cc-tabla th,.cc-tabla td,.cc-ficha th,.cc-ficha td{border:1px solid #cbd5e0;padding:.55em .7em;text-align:left;vertical-align:top}
+.cc-tabla thead th{background:#14213d;color:#fff}.cc-ficha th{background:#e8f1fb;white-space:nowrap}
+.cc-nota{background:#fff7e0;border:1px solid #f0cf7a;border-radius:8px;padding:.8em 1em;margin:1em 0}
+.cc-orden{background:#0e1626;color:#dbe6ff;border-radius:8px;padding:.6em 1em;font-family:Consolas,monospace;margin:.5em 0}
+.cc-reto{border:1px solid #cbd5e0;border-radius:8px;padding:.6em 1em;margin:.8em 0}.cc-b{background:#effaf3}.cc-m{background:#fffbea}.cc-e{background:#fdf1f1}
+.cc-pista{margin:.6em 0;background:#fff;border:1px dashed #94a3b8;border-radius:8px;padding:.5em .9em}.cc-pista summary{cursor:pointer;font-weight:600;color:#0b5cad}
+.cc-pista pre{white-space:pre-wrap;background:#f6f8fb;padding:.8em;border-radius:6px}
+.cc-dl dt{font-weight:700;margin-top:.7em}.cc-dl dd{margin:0 0 0 1em}
+kbd{background:#eef2f7;border:1px solid #b6c2d1;border-radius:4px;padding:.1em .45em;font-family:inherit;color:#111}
+@media(max-width:640px){.cc-tabla{display:block;overflow-x:auto}.cc-ficha,.cc-ficha tbody,.cc-ficha tr,.cc-ficha th,.cc-ficha td{display:block;width:auto}}
+</style>
+<script>
+/* Si el tutorial se abre junto al simulador fuera de GitHub (en el ordenador o en un servidor del centro),
+   los botones abren ese simulador y no el publicado. */
+document.addEventListener("DOMContentLoaded",function(){
+  if(location.host==="leobotmanuel.github.io"||!/\/tutorial\/(html\/)?[^\/]*$/.test(location.pathname))return;
+  var web="https://leobotmanuel.github.io/SimuladorRobotCoCube/",base=/\/html\/[^\/]*$/.test(location.pathname)?"../../":"../";
+  document.querySelectorAll('a[href^="'+web+'"]').forEach(function(a){a.href=base+"index.html"+a.getAttribute("href").slice(web.length);});
+});
+</script>
+</head>
+<body class="exe-export exe-web-site">
+<script>document.body.className+=" js"</script>
+<div class="exe-content exe-export pre-js siteNav-hidden"><a href="#20261230120000P0000E" id="skipNav">Saltar al contenido</a> <nav id="siteNav">
+<ul>
+<li> <a href="../index.html" class="main-node no-ch">Inicio</a>
+</li>
+<li> <a href="../html/conoce-el-simulador.html" class="daddy">Conoce el simulador</a>
+<ul class="other-section">
+<li> <a href="../html/la-pantalla.html" class="no-ch">La pantalla</a>
+</li>
+<li> <a href="../html/el-cocube-y-sus-modulos.html" class="no-ch">El CoCube y sus módulos</a>
+</li>
+</ul>
+</li>
+<li> <a href="../html/moverse-por-la-luna.html" class="daddy">Moverse por la Luna</a>
+<ul class="other-section">
+<li> <a href="../html/1-primer-paseo.html" class="no-ch">1 · Primer paseo</a>
+</li>
+<li> <a href="../html/2-coordenadas.html" class="no-ch">2 · Coordenadas</a>
+</li>
+<li> <a href="../html/3-habla-con-el-robot.html" class="no-ch">3 · Habla con el robot</a>
+</li>
+</ul>
+</li>
+<li> <a href="../html/la-pinza.html" class="daddy">La pinza</a>
+<ul class="other-section">
+<li> <a href="../html/4-recoge-y-entrega.html" class="no-ch">4 · Recoge y entrega</a>
+</li>
+<li> <a href="../html/5-trabajo-en-equipo.html" class="no-ch">5 · Trabajo en equipo</a>
+</li>
+</ul>
+</li>
+<li class="current-page-parent"> <a href="../html/la-camara-que-aprende.html" class="daddy">La cámara que aprende</a>
+<ul class="other-section">
+<li> <a href="../html/6-ensena-a-la-camara.html" class="no-ch">6 · Enseña a la cámara</a>
+</li>
+<li class="active"> <a href="../html/7-clasifica-los-residuos.html" class="active no-ch">7 · Clasifica los residuos</a>
+</li>
+<li> <a href="../html/8-y-si-cambia-la-luz.html" class="no-ch">8 · ¿Y si cambia la luz?</a>
+</li>
+<li> <a href="../html/9-examina-tu-modelo.html" class="no-ch">9 · Examina tu modelo</a>
+</li>
+<li> <a href="../html/10-de-la-imagen-al-mapa.html" class="no-ch">10 · De la imagen al mapa</a>
+</li>
+<li> <a href="../html/del-simulador-al-robot-real.html" class="no-ch">Del simulador al robot real</a>
+</li>
+</ul>
+</li>
+<li> <a href="../html/reto-final-artemis-limpia.html" class="no-ch">Reto final: Artemis limpia</a>
+</li>
+<li> <a href="../html/autoevaluacion.html" class="no-ch">Autoevaluación</a>
+</li>
+<li> <a href="../html/para-el-profesorado.html" class="no-ch">Para el profesorado</a>
+</li>
+<li> <a href="../html/para-saber-mas.html" class="no-ch">Para saber más</a>
+</li>
+</ul>
+</nav><main id="20261230120000P0000E" class="page"> <div id="exe-client-search" data-block-order-string="Caja %e" data-no-results-string="Sin resultados.">
+</div>
+<header class="main-header">
+<div class="package-header"><p class="package-title">CoCube en la Luna · Tutorial del simulador</p>
+<p class="package-subtitle">Misiones, pinza y una cámara que aprende</p></div>
+<div class="page-header"><h1 class="page-title">7 · Clasifica los residuos</h1></div>
+</header><div id="page-content-20261230120000P0000E" class="page-content">
+<article id="20261230120000B00031" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/objectives.svg" alt="" style="display:block;object-fit:contain;">
+</div>
+<h1 class="box-title">Ficha</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20261230120000I00032" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20261230120000I00032&quot;}">
+<div class="exe-text-template"><div class="textIdeviceContent"><div class="exe-text-activity"><div><div class="exe-text"><table class="cc-ficha"><tbody><tr><th>Para quién</th><td>ESO</td><th>Tiempo</th><td>55 min</td></tr><tr><th>Qué aprenderás</th><td colspan="3">Combinar cámara y pinza, en un robot o en dos que colaboran, para buscar, reconocer, recoger y repartir.</td></tr><tr><th>Qué necesitas</th><td colspan="3">Un ordenador con Chrome o Edge. No hace falta el robot.</td></tr></tbody></table><p class="cc-btn"><a href="https://leobotmanuel.github.io/SimuladorRobotCoCube/?escena=clasificar" target="_blank" rel="noopener">🚀 Abrir la actividad en el simulador</a></p></div></div></div></div></div>
+</div>
+</div>
+</article><article id="20261230120000B00033" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/activity.svg" alt="" style="display:block;object-fit:contain;">
+</div>
+<h1 class="box-title">Paso a paso</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20261230120000I00034" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20261230120000I00034&quot;}">
+<div class="exe-text-template"><div class="textIdeviceContent"><div class="exe-text-activity"><div><div class="exe-text"><p>En esta actividad la cámara ya sabe reconocer lata, botella y cartón.</p>
+<ol><li>Planifica la orden que ya está escrita:<p class="cc-orden">«El CoCube 1 clasifica con la cámara los residuos y los lleva al depósito de reciclaje»</p></li>
+<li>El plan tiene pocos pasos y ninguna coordenada. ¿Por qué? Porque el robot decidirá sobre la marcha, según lo que vea.</li>
+<li>Apruébalo y sigue el cono de visión. Puedes acelerar a ×2.</li>
+<li>Cuando vea la muestra roja, que no conoce, se quedará a distancia y te preguntará qué es. De momento, pulsa <strong>Ignorar</strong>.</li></ol>
+<figure class="cc-fig"><img src="../content/resources/clasificar.png" alt="El CoCube 1 centra la lata dentro de su cono de visión" style="max-width:640px;width:100%;height:auto"><figcaption>El círculo verde rodea lo que la cámara reconoce en ese momento.</figcaption></figure></div></div></div></div></div>
+</div>
+</div>
+</article><article id="20261230120000B00035" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/discuss.svg" alt="" style="display:block;object-fit:contain;">
+</div>
+<h1 class="box-title">En pareja: uno busca y otro recoge</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20261230120000I00036" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20261230120000I00036&quot;}">
+<div class="exe-text-template"><div class="textIdeviceContent"><div class="exe-text-activity"><div><div class="exe-text"><p>Ahora el CoCube 1 lleva solo la cámara y el CoCube 2, solo la pinza. Ninguno puede completar la misión sin el otro.</p>
+<p class="cc-btn"><a href="https://leobotmanuel.github.io/SimuladorRobotCoCube/?escena=pareja" target="_blank" rel="noopener">🚀 Abrir la misión en pareja</a></p>
+<ol><li>Planifica y aprueba la orden que ya está escrita:<p class="cc-orden">«El CoCube 1 busca con la cámara los residuos y el CoCube 2 los lleva al depósito de reciclaje»</p></li>
+<li>Cuando el CoCube 1 reconoce algo, no se acerca: se queda a distancia para dejar sitio y envía las coordenadas (📡).</li>
+<li>El CoCube 2 va a esas coordenadas, lo coge y lo entrega. Mientras tanto, el CoCube 1 sigue buscando.</li>
+<li>Localiza en el registro un mensaje 📡 y compara sus coordenadas con las de «Objetos para recoger».</li></ol>
+<figure class="cc-fig"><img src="../content/resources/pareja.png" alt="El CoCube 1 vigila la lata a distancia y envía sus coordenadas al CoCube 2" style="max-width:640px;width:100%;height:auto"><figcaption>La línea de puntos es el mensaje y la mira señala las coordenadas enviadas.</figcaption></figure>
+<div class="cc-nota">Si hay otro CoCube con la pinza montada, la misión con cámara se hace en pareja. Para que un robot trabaje solo, añade «sin ayuda» a la orden.</div></div></div></div></div></div>
+</div>
+</div>
+</article><article id="20261230120000B00037" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/think_alt.svg" alt="" style="display:block;object-fit:contain;">
+</div>
+<h1 class="box-title">¿Y esto qué es?</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20261230120000I00038" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20261230120000I00038&quot;}">
+<div class="exe-text-template"><div class="textIdeviceContent"><div class="exe-text-activity"><div><div class="exe-text"><p>En la Luna aparecerán cosas que nadie le ha enseñado al robot. En esta escena la cámara solo conoce la lata.</p>
+<p class="cc-btn"><a href="https://leobotmanuel.github.io/SimuladorRobotCoCube/?escena=desconocido" target="_blank" rel="noopener">🚀 Abrir la misión con cosas desconocidas</a></p>
+<ol><li>Planifica y aprueba:<p class="cc-orden">«El CoCube 1 busca con la cámara objetos desconocidos y el CoCube 2 los lleva a la base»</p></li>
+<li>Cuando el CoCube 1 ve algo que no conoce, se queda a una distancia segura, toma 12 ejemplos y te pregunta.</li>
+<li>Escribe qué es, elige qué hacer y pulsa <strong>🎓 Aprender</strong>. El CoCube 2 recibe las coordenadas y va a por ello.</li>
+<li>Cuando termine, mira la memoria de la cámara: ahora conoce más cosas que al empezar.</li></ol>
+<figure class="cc-fig"><img src="../content/resources/desconocido.png" alt="Pregunta del simulador: el CoCube 1 ve algo que no conoce, con su imagen, una casilla para el nombre y la opción de que el CoCube 2 lo recoja" style="max-width:560px;width:100%;height:auto"><figcaption>El robot aporta los ejemplos y tú, la etiqueta.</figcaption></figure>
+<div class="cc-nota"><strong>Aprendizaje con ayuda humana.</strong> El robot sabe que no sabe y pregunta. Es más seguro que adivinar, y así se etiquetan muchos datos en sistemas de IA reales.</div>
+<p>También reconoce al otro CoCube y le deja sitio. Si conduces a mano un robot con cámara y sin pinza, se para a 72 unidades de lo que ve.</p></div></div></div></div></div>
+</div>
+</div>
+</article><article id="20261230120000B00039" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/roadmap.svg" alt="" style="display:block;object-fit:contain;">
+</div>
+<h1 class="box-title">Qué hace el robot</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20261230120000I0003A" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20261230120000I0003A&quot;}">
+<div class="exe-text-template"><div class="textIdeviceContent"><div class="exe-text-activity"><div><div class="exe-text"><ol><li><strong>Gira</strong> despacio buscando algo. Si no lo conoce, <strong>pregunta</strong>.</li>
+<li><strong>Centra</strong> el objeto: si aparece a la derecha de la imagen (x mayor que 50), gira a la derecha; si está a la izquierda, al revés. Cuanto más lejos del centro, más rápido corrige.</li>
+<li><strong>Vota</strong>: toma 12 lecturas y se fía de la mayoría.</li>
+<li><strong>Calcula</strong> dónde está el objeto, lo coge y lo entrega.</li>
+<li>Si no ve nada más, va a otro <strong>punto de observación</strong> y repite.</li></ol>
+<p>Corregir el rumbo midiendo el error y actuando en sentido contrario se llama <strong>realimentación negativa</strong>. Es la misma idea que mantiene la temperatura de un horno o la velocidad de un coche con control de crucero.</p></div></div></div></div></div>
+</div>
+</div>
+</article><article id="20261230120000B0003B" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/sport.svg" alt="" style="display:block;object-fit:contain;">
+</div>
+<h1 class="box-title">Retos</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20261230120000I0003C" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20261230120000I0003C&quot;}">
+<div class="exe-text-template"><div class="textIdeviceContent"><div class="exe-text-activity"><div><div class="exe-text"><div class="cc-reto cc-b"><p><strong>🟢 Básico</strong></p><p>Pulsa «Quitar todos» y «Generar 3 residuos» varias veces. ¿Los encuentra siempre?</p></div><div class="cc-reto cc-m"><p><strong>🟡 Medio</strong></p><p>Enseña también las muestras y da una orden con dos destinos:</p><p class="cc-orden">«El CoCube 1 clasifica con la cámara: los residuos al reciclaje y las muestras a la base»</p></div><div class="cc-reto cc-e"><p><strong>🔴 Experto</strong></p><p>Mide con el registro cuánto tarda un robot solo y cuánto tarda la pareja con los mismos residuos.</p><p>Después escribe en pseudocódigo el comportamiento del robot, con un bucle para buscar y una condición para decidir.</p><details class="cc-pista"><summary>Ver una solución</summary><pre>repetir para cada punto de observación:
+    ir al punto
+    mientras no haya dado una vuelta completa:
+        girar despacio
+        si reconozco un objeto buscado:
+            centrarlo en la imagen (x = 50)
+            tomar 12 lecturas
+            si la mayoría coincide:
+                calcular su posición
+                cogerlo y llevarlo a su destino
+                volver a mirar</pre></details></div></div></div></div></div></div>
+</div>
+</div>
+</article><article id="20261230120000B0003D" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="../theme/icons/ask.svg" alt="" style="display:block;object-fit:contain;">
+</div>
+<h1 class="box-title">Comprueba</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20261230120000I0003E" class="idevice_node form" data-idevice-path="../idevices/form/" data-idevice-type="form" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20261230120000I0003E&quot;,&quot;evaluation&quot;:false,&quot;evaluationID&quot;:&quot;&quot;,&quot;repeatActivity&quot;:true,&quot;isScorm&quot;:0,&quot;textButtonScorm&quot;:&quot;Guardar puntuación&quot;,&quot;weighted&quot;:100,&quot;msgs&quot;:{&quot;msgScoreScorm&quot;:&quot;La puntuación no se puede guardar porque esta página no es parte de un paquete SCORM.&quot;,&quot;msgYouScore&quot;:&quot;Tu puntuación&quot;,&quot;msgScore&quot;:&quot;Puntuación&quot;,&quot;msgWeight&quot;:&quot;Peso&quot;,&quot;msgYouLastScore&quot;:&quot;La última puntuación guardada es&quot;,&quot;msgOnlySaveScore&quot;:&quot;Solo puedes guardar la puntuación una vez!&quot;,&quot;msgOnlySave&quot;:&quot;Solo puedes guardar una vez&quot;,&quot;msgOnlySaveAuto&quot;:&quot;Tu puntuación será guardada después de cada pregunta. Solo puedes jugar una vez.&quot;,&quot;msgSaveAuto&quot;:&quot;Tu puntuación será guardada automáticamente después de cada pregunta.&quot;,&quot;msgSeveralScore&quot;:&quot;Puedes guardar tu puntuación las veces que quieras&quot;,&quot;msgPlaySeveralTimes&quot;:&quot;Puedes hacer esta actividad las veces que quieras. &quot;,&quot;msgActityComply&quot;:&quot;Ya has hecho esta actividad.&quot;,&quot;msgUncompletedActivity&quot;:&quot;Actividad incompleta&quot;,&quot;msgSuccessfulActivity&quot;:&quot;Actividad: Aprobada. Puntuación: %s&quot;,&quot;msgUnsuccessfulActivity&quot;:&quot;Actividad: No aprobada. Puntuación: %s&quot;,&quot;msgTypeGame&quot;:&quot;Formulario&quot;,&quot;msgStartGame&quot;:&quot;Haz clic aquí para empezar&quot;,&quot;msgTime&quot;:&quot;Tiempo por pregunta&quot;,&quot;msgSaveScore&quot;:&quot;Guardar puntuación&quot;,&quot;msgResult&quot;:&quot;Resultado&quot;,&quot;msgCheck&quot;:&quot;Comprobar&quot;,&quot;msgReset&quot;:&quot;Reiniciar&quot;,&quot;msgShowAnswers&quot;:&quot;Mostrar respuestas&quot;,&quot;msgTestResultPass&quot;:&quot;¡Felicidades! Has pasado la prueba&quot;,&quot;msgTestResultNotPass&quot;:&quot;Lo siento. Has fallado la prueba&quot;,&quot;msgTrueFalseHelp&quot;:&quot;Seleccione si la afirmación es verdadera o falsa&quot;,&quot;msgDropdownHelp&quot;:&quot;Elige la respuesta correcta entre las opciones propuestas&quot;,&quot;msgFillHelp&quot;:&quot;Completa los espacios en blanco con la palabra adecuada&quot;,&quot;msgSingleSelectionHelp&quot;:&quot;Opción múltiple con una sola respuesta correcta&quot;,&quot;msgMultipleSelectionHelp&quot;:&quot;Opción múltiple con múltiples respuestas correctas&quot;,&quot;msgPlayStart&quot;:&quot;Haz clic aquí para empezar&quot;,&quot;msgTrue&quot;:&quot;Verdadero&quot;,&quot;msgFalse&quot;:&quot;Falso&quot;},&quot;id&quot;:&quot;20261230120000I0003E&quot;,&quot;questionsRandom&quot;:false,&quot;percentageQuestions&quot;:&quot;100&quot;,&quot;time&quot;:&quot;0&quot;,&quot;eXeFormInstructions&quot;:&quot;&lt;p&gt;Elige la respuesta correcta.&lt;/p&gt;&quot;,&quot;passRate&quot;:5,&quot;addBtnAnswers&quot;:true,&quot;eXeIdeviceTextAfter&quot;:&quot;&quot;,&quot;questionsData&quot;:[{&quot;activityType&quot;:&quot;selection&quot;,&quot;selectionType&quot;:&quot;single&quot;,&quot;baseText&quot;:&quot;&lt;p&gt;La lata aparece en x = 80. ¿Qué debe hacer el robot para centrarla?&lt;/p&gt;&quot;,&quot;answers&quot;:[{&quot;0&quot;:false,&quot;1&quot;:&quot;Girar a la izquierda&quot;},{&quot;0&quot;:true,&quot;1&quot;:&quot;Girar a la derecha&quot;},{&quot;0&quot;:false,&quot;1&quot;:&quot;Avanzar recto&quot;}]},{&quot;activityType&quot;:&quot;selection&quot;,&quot;selectionType&quot;:&quot;single&quot;,&quot;baseText&quot;:&quot;&lt;p&gt;¿Por qué toma 12 lecturas en lugar de una?&lt;/p&gt;&quot;,&quot;answers&quot;:[{&quot;0&quot;:false,&quot;1&quot;:&quot;Para tardar más&quot;},{&quot;0&quot;:true,&quot;1&quot;:&quot;Porque una sola medida puede fallar por el ruido&quot;},{&quot;0&quot;:false,&quot;1&quot;:&quot;Porque la pinza lo necesita&quot;}]},{&quot;activityType&quot;:&quot;selection&quot;,&quot;selectionType&quot;:&quot;single&quot;,&quot;baseText&quot;:&quot;&lt;p&gt;¿Qué pasa con una muestra roja si nadie se la ha enseñado?&lt;/p&gt;&quot;,&quot;answers&quot;:[{&quot;0&quot;:false,&quot;1&quot;:&quot;La recoge por si acaso&quot;},{&quot;0&quot;:true,&quot;1&quot;:&quot;Se queda a distancia y pregunta qué es&quot;},{&quot;0&quot;:false,&quot;1&quot;:&quot;Le pone el nombre de lo más parecido&quot;}]}]}" data-idevice-template="form.html">
+<div class="exe-form-container"><div class="game-evaluation-ids js-hidden" data-id="20261230120000I0003E" data-evaluationid=""></div>
+
+            <div id="frmMainContainer-20261230120000I0003E" class="form-IDevice" data-id="20261230120000I0003E">
+                <div class="form-Data js-hidden">{}</div>
+                <div class="form-instructions"><p>Elige la respuesta correcta.</p></div>
+                <div class="FRMP-GameScoreBoard" style="display:none;">
+                    <div>
+                        <strong><span class="sr-av">Tiempo por pregunta:</span></strong>
+                        <span id="frmPTime-20261230120000I0003E">00:00</span>
+                    </div>
+                </div>
+                <div class="FRMP-StartGame" id="frmStartGameDiv-20261230120000I0003E" style="display:none;">
+                      <button  id="frmStartGame-20261230120000I0003E" type="button" class="btn btn-primary">Haz clic aquí para empezar</button>
+                </div>
+                <div class="form-body" id="frmBody-20261230120000I0003E" style="display:hide;">
+                    <div class="FRMP-Questions">
+                        <div id="form-questions-20261230120000I0003E" > </div>
+                        <div id="frmCover-20261230120000I0003E" class="FRMP-Cover"> </div>
+                    </div>
+                    
+                    <div id="resultsContainer-20261230120000I0003E" class="form-results-container inline">
+                        <div id="form-score-20261230120000I0003E" class="score-text">Puntuación.</div>
+                        <div id="form-result-test-20261230120000I0003E" class="score-text phrase-score"></div>
+                    </div>
+                    <div class="form-buttons-container inline">
+                        <input id="form-button-check-20261230120000I0003E" class="btn btn-primary" type="button" value="Comprobar"
+                            data-id="20261230120000I0003E" pass-rate="" />
+                        <input id="form-button-reset-20261230120000I0003E" type="button" value="Reiniciar"
+                            data-id="20261230120000I0003E" class="btn btn-primary"  style="display:none" />
+                        <input id="form-button-show-answers-20261230120000I0003E" class="btn btn-primary" type="button" value="Mostrar respuestas"
+                            data-id="20261230120000I0003E" style="display: " />
+                    </div>
+                </div>
+                <div class="Games-BottonContainer">
+                    <div class="Games-GetScore">
+                        <input id="frmPSendScore-20261230120000I0003E" type="button" value="Guardar puntuación" class="feedbackbutton Games-SendScore" style="display:none"/> <span class="Games-RepeatActivity"></span>
+                    </div>
+                </div>
+                <div class="form-instructions"></div>
+            </div></div>
+</div>
+</div>
+</article>
+</div></main><div class="nav-buttons">
+<a href="../html/6-ensena-a-la-camara.html" title="Anterior" class="nav-button nav-button-left"><span>Anterior</span></a>
+<a href="../html/8-y-si-cambia-la-luz.html" title="Siguiente" class="nav-button nav-button-right"><span>Siguiente</span></a>
+</div>
+<footer id="siteFooter"><div id="siteFooterContent"> <div id="packageLicense" class="cc cc-by-nc-nd"> <p> <span class="license-label">Licencia: </span><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" class="license">Creative Commons: Reconocimiento - sin obra derivada - no comercial 4.0</a></p>
+</div>
+</div></footer>
+</div>
+<p id="made-with-eXe"> <a href="https://exelearning.net/" target="_blank" rel="noopener"> <span>Creado con eXeLearning <span>(Ventana nueva)</span></span></a></p>
+</body>
+</html>
